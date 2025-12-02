@@ -1,12 +1,27 @@
-import { betterAuth, type BetterAuthOptions } from "better-auth";
+import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "@nole-app/db";
 import { nextCookies } from "better-auth/next-js";
 
-export const auth = betterAuth<BetterAuthOptions>({
+export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "user",
+      },
+      lang: {
+        type: "string",
+        required: false,
+        defaultValue: "en",
+      },
+    },
+  },
+
   plugins: [nextCookies()],
   trustedOrigins: [process.env.CORS_ORIGIN || ""],
   emailAndPassword: {
@@ -20,3 +35,8 @@ export const auth = betterAuth<BetterAuthOptions>({
     },
   },
 });
+
+export type Session = typeof auth.$Infer.Session.session & {
+  user: typeof auth.$Infer.Session.user;
+};
+export type User = typeof auth.$Infer.Session.user;

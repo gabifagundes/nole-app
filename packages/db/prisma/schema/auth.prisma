@@ -8,6 +8,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  role          String?   @default("user")
+  lang          String?   @default("en")
 
   @@unique([email])
   @@map("user")
