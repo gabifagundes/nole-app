@@ -1,8 +1,8 @@
 import { PrismaClient } from "../prisma/generated/client";
-import { PrismaPostgresAdapter } from "@prisma/adapter-ppg";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-const adapter = new PrismaPostgresAdapter({
-	connectionString: process.env.DATABASE_URL || "",
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL!,
 });
 
 const prisma = new PrismaClient({ adapter });
