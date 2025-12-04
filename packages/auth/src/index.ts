@@ -21,7 +21,10 @@ export const auth = betterAuth({
       },
     },
   },
-
+  session: {
+    expiresIn: 60 * 60 * 3, // 3 hours
+    updateAge: 60 * 60 * 2, // 1 day (every 1 day the session expiration is updated)
+  },
   plugins: [nextCookies()],
   trustedOrigins: [process.env.CORS_ORIGIN || ""],
   emailAndPassword: {

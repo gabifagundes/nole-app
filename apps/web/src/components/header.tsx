@@ -1,33 +1,43 @@
 "use client";
-import Link from "next/link";
+import {
+  Box,
+  Container,
+  Flex,
+  HStack,
+  Link,
+  Separator,
+} from "@chakra-ui/react";
+import NextLink from "next/link";
 import { ModeToggle } from "./mode-toggle";
 import UserMenu from "./user-menu";
 
 export default function Header() {
-	const links = [
-		{ to: "/", label: "Home" },
-		{ to: "/dashboard", label: "Dashboard" },
-		{ to: "/todos", label: "Todos" },
-	] as const;
+  const links = [
+    { to: "/", label: "Home" },
+    { to: "/dashboard", label: "Dashboard" },
+    { to: "/todos", label: "Todos" },
+  ] as const;
 
-	return (
-		<div>
-			<div className="flex flex-row items-center justify-between px-2 py-1">
-				<nav className="flex gap-4 text-lg">
-					{links.map(({ to, label }) => {
-						return (
-							<Link key={to} href={to}>
-								{label}
-							</Link>
-						);
-					})}
-				</nav>
-				<div className="flex items-center gap-2">
-					<ModeToggle />
-					<UserMenu />
-				</div>
-			</div>
-			<hr />
-		</div>
-	);
+  return (
+    <Box as="header" borderBottomWidth="1px">
+      <Container fluid py={3}>
+        <Flex justify="space-between" align="center">
+          {/* Navigation Links */}
+          <HStack as="nav">
+            {links.map(({ to, label }) => (
+              <Link key={to} asChild fontSize="lg" fontWeight="medium">
+                <NextLink href={to}>{label}</NextLink>
+              </Link>
+            ))}
+          </HStack>
+
+          {/* Right Actions */}
+          <HStack>
+            <ModeToggle />
+            <UserMenu />
+          </HStack>
+        </Flex>
+      </Container>
+    </Box>
+  );
 }
