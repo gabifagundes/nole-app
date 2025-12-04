@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../index.css";
 import Providers from "@/components/providers";
-import Header from "@/components/header";
-import { Box } from "@chakra-ui/react";
+import AppLayout from "@/components/app-layout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,10 +31,7 @@ export default function RootLayout({
         style={{ margin: 0, padding: 0 }}
       >
         <Providers>
-          <Box minH="100vh" bg="bg" color="fg">
-            <Header />
-            {children}
-          </Box>
+          <AppLayout>{children}</AppLayout>
         </Providers>
       </body>
     </html>

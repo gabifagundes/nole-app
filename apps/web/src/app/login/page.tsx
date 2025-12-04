@@ -5,11 +5,11 @@ import SignUpForm from "@/components/sign-up-form";
 import { useState } from "react";
 
 export default function LoginPage() {
-	const [showSignIn, setShowSignIn] = useState(false);
+  const [showSignUp, setShowSignUp] = useState(false);
 
-	return showSignIn ? (
-		<SignInForm onSwitchToSignUp={() => setShowSignIn(false)} />
-	) : (
-		<SignUpForm onSwitchToSignIn={() => setShowSignIn(true)} />
-	);
+  return showSignUp ? (
+    <SignUpForm onSwitchToSignIn={() => setShowSignUp(false)} />
+  ) : (
+    <SignInForm onSwitchToSignUp={() => setShowSignUp(true)} />
+  );
 }

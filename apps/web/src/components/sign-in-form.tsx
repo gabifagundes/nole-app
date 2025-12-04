@@ -1,8 +1,6 @@
 import { authClient } from "@/lib/auth-client";
 import { useForm } from "@tanstack/react-form";
-import { toast } from "sonner";
 import z from "zod";
-import Loader from "./loader";
 import { useRouter } from "next/navigation";
 import {
   Button,
@@ -12,7 +10,9 @@ import {
   Link,
   Stack,
   Text,
+  Loader,
 } from "@chakra-ui/react";
+import { toaster } from "./ui/toaster";
 
 export default function SignInForm({
   onSwitchToSignUp,
@@ -36,10 +36,15 @@ export default function SignInForm({
         {
           onSuccess: () => {
             router.push("/dashboard");
-            toast.success("Sign in successful");
+            toaster.success({
+              title: "Sign in successful",
+            });
           },
           onError: (error) => {
-            toast.error(error.error.message || error.error.statusText);
+            toaster.error({
+              title: "Error on signing in",
+              description: error.error.message || error.error.statusText,
+            });
           },
         }
       );
@@ -129,7 +134,7 @@ export default function SignInForm({
                   loadingText="Saving..."
                   disabled={!state.canSubmit || state.isSubmitting}
                 >
-                  {state.isSubmitting ? "Submitting..." : "Sign Up"}
+                  {state.isSubmitting ? "Submitting..." : "Sign In"}
                 </Button>
               )}
             </form.Subscribe>
@@ -139,12 +144,8 @@ export default function SignInForm({
 
       <Card.Footer alignItems="center" justifyContent="center">
         <Text>
-          Already have an account?{" "}
-          <Link
-            variant="underline"
-            colorPalette="teal"
-            onClick={onSwitchToSignUp}
-          >
+          Need an account?{" "}
+          <Link variant="underline" onClick={onSwitchToSignUp}>
             Sign Up
           </Link>
         </Text>
