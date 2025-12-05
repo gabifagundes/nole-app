@@ -2,7 +2,7 @@ import { TRPCError } from "@trpc/server";
 import z from "zod";
 import prisma from "@nole-app/db";
 import { protectedProcedure, router } from "../index";
-import type { RouterInput, RouterOutput } from ".";
+import type { RouterOutput } from ".";
 
 export const paymentMethodsRouter = router({
   getAll: protectedProcedure.query(async () => {
@@ -14,7 +14,7 @@ export const paymentMethodsRouter = router({
   }),
 
   getById: protectedProcedure
-    .input(z.object({ id: z.string() }))
+    .input(z.object({ id: z.number() }))
     .query(async ({ input }) => {
       return await prisma.paymentMethod.findUnique({
         where: { id: input.id },
@@ -33,7 +33,7 @@ export const paymentMethodsRouter = router({
     }),
 
   update: protectedProcedure
-    .input(z.object({ id: z.string(), name: z.string().min(1) }))
+    .input(z.object({ id: z.number(), name: z.string().min(1) }))
     .mutation(async ({ input, ctx }) => {
       return await prisma.paymentMethod.update({
         where: { id: input.id },
@@ -45,7 +45,7 @@ export const paymentMethodsRouter = router({
     }),
 
   delete: protectedProcedure
-    .input(z.object({ id: z.string() }))
+    .input(z.object({ id: z.number() }))
     .mutation(async ({ input }) => {
       try {
         return await prisma.paymentMethod.delete({
