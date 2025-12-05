@@ -1,4 +1,5 @@
 "use client";
+
 import { Box, Container, Flex, HStack, Link } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { ModeToggle } from "./mode-toggle";
@@ -13,6 +14,7 @@ export default function Header() {
   const privateLinks = [
     { to: "/dashboard", label: "Dashboard" },
     { to: "/todos", label: "Todos" },
+    { to: "/payment-methods", label: "Payment Methods" },
   ] as const;
 
   return (

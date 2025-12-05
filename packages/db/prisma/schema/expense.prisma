@@ -1,0 +1,22 @@
+model Expense {
+  id             String    @id @default(cuid())
+  description    String
+  amount         Float
+  category       String?
+
+  dueDate        DateTime?
+  paymentDate    DateTime?
+  launchDate     DateTime   @default(now())
+
+  isFixed        Boolean    @default(false)
+  paymentMethodId   String?
+  paymentMethod     PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+
+  userId         String
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([userId])
+  @@index([paymentMethodId])
+}

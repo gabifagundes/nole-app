@@ -8,6 +8,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  expenses      Expense[]
+  paymentMethods PaymentMethod[]
   role          String?   @default("user")
   lang          String?   @default("en")
 
