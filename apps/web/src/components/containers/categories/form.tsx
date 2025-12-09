@@ -58,7 +58,6 @@ export default function CategoriesForm({
     })
   );
 
-  console.log("category", category);
   const form = useForm({
     defaultValues: {
       name: category?.name ?? "",

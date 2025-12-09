@@ -5,14 +5,43 @@ import { protectedProcedure, router } from "../index";
 import type { RouterInput, RouterOutput } from ".";
 
 export const CategoriesRouter = router({
-  getAll: protectedProcedure.query(async () => {
-    return await prisma.category.findMany({
-      orderBy: {
-        id: "asc",
-      },
-    });
-  }),
+  getAll: protectedProcedure
+    .input(
+      z
+        .object({
+          page: z.number().min(1).default(1),
+          pageSize: z.number().min(1).max(100).default(10),
+          search: z.string().optional(),
+        })
+        .optional()
+    )
+    .query(async ({ input }) => {
+      const { page = 1, pageSize = 10, search } = input || {};
+      const skip = (page - 1) * pageSize;
+      const where = {
+        ...(search && { name: { contains: search, mode: "insensitive" } }),
+      };
 
+      const [categories, total] = await Promise.all([
+        prisma.category.findMany({
+          where,
+          orderBy: { name: "asc" },
+          skip, // Pular registros
+          take: pageSize, // Quantos pegar
+        }),
+        prisma.category.count({ where }), // Total para calcular páginas
+      ]);
+
+      return {
+        categories,
+        pagination: {
+          total,
+          page,
+          pageSize,
+          totalPages: Math.ceil(total / pageSize),
+        },
+      };
+    }),
   getById: protectedProcedure
     .input(z.object({ id: z.number() }))
     .query(async ({ input }) => {

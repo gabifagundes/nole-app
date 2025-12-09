@@ -7,18 +7,63 @@ import { trpc } from "@/utils/trpc";
 import {
   Badge,
   Button,
+  ButtonGroup,
   Card,
   HStack,
+  IconButton,
+  Pagination,
+  Progress,
+  SkeletonText,
   Spinner,
   Table,
   Text,
+  VStack,
 } from "@chakra-ui/react";
 import CategoriesForm from "./form";
 import { iconList } from "@/components/ui/icons-selector";
 import TypeTransactionBadge from "@/components/ui/type-transaction-badge";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+
+const DEFAULT_PAGE_SIZE = 10;
+
+const CategoriesListSkeleton = () => {
+  const rows = Array.from({ length: DEFAULT_PAGE_SIZE });
+  return (
+    <>
+      {rows.map((_, index) => (
+        <Table.Row height={54} key={index}>
+          <Table.Cell>
+            <SkeletonText noOfLines={1} />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <SkeletonText noOfLines={1} />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <SkeletonText noOfLines={1} />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <SkeletonText noOfLines={1} />
+          </Table.Cell>
+        </Table.Row>
+      ))}
+    </>
+  );
+};
 
 export default function CategoriesList() {
-  const { data, isLoading } = useQuery(trpc.categories.getAll.queryOptions());
+  const [page, setPage] = useState(1);
+  const [pageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [search, setSearch] = useState("");
+
+  const { data, isLoading, isFetching } = useQuery(
+    trpc.categories.getAll.queryOptions({ page, pageSize, search })
+  );
+
+  const totalPages = useMemo(
+    () => data?.pagination.totalPages || 1,
+    [data?.pagination.totalPages]
+  );
 
   const queryClient = useQueryClient();
 
@@ -54,11 +99,10 @@ export default function CategoriesList() {
         />
       </Card.Header>
       <Card.Body>
-        {isLoading && <Spinner />}
-        {data && data.length === 0 && (
+        {data && data.categories.length === 0 && (
           <Text>No categories found. Please add one.</Text>
         )}
-        {data && data?.length > 0 && (
+        <VStack gap={4}>
           <Table.Root size="sm" variant="outline">
             <Table.Header>
               <Table.Row>
@@ -70,8 +114,10 @@ export default function CategoriesList() {
                 </Table.ColumnHeader>
               </Table.Row>
             </Table.Header>
+
             <Table.Body>
-              {data?.map((item) => (
+              {isLoading && <CategoriesListSkeleton />}
+              {data?.categories.map((item) => (
                 <Table.Row key={item.id}>
                   <Table.Cell align="center">
                     <Badge
@@ -115,7 +161,39 @@ export default function CategoriesList() {
               ))}
             </Table.Body>
           </Table.Root>
-        )}
+          <Pagination.Root
+            count={data?.pagination.total ?? 1}
+            pageSize={pageSize}
+            page={page}
+            siblingCount={2}
+            onPageChange={(e) => setPage(e.page)}
+            colorPalette="gray"
+          >
+            <ButtonGroup variant="subtle" size="sm">
+              <Pagination.PrevTrigger asChild>
+                <IconButton disabled={page === 1}>
+                  <ChevronLeft />
+                </IconButton>
+              </Pagination.PrevTrigger>
+
+              <Pagination.Items
+                render={(pageItem) => (
+                  <IconButton variant={{ base: "outline", _selected: "solid" }}>
+                    {pageItem.value}
+                  </IconButton>
+                )}
+              />
+
+              <Pagination.NextTrigger asChild>
+                <IconButton
+                  disabled={page >= (data?.pagination.totalPages ?? 1)}
+                >
+                  <ChevronRight />
+                </IconButton>
+              </Pagination.NextTrigger>
+            </ButtonGroup>
+          </Pagination.Root>
+        </VStack>
       </Card.Body>
     </Card.Root>
   );
