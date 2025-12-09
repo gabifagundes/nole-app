@@ -1,15 +1,17 @@
 model Expense {
-  id             String    @id @default(cuid())
+  id        Int     @id @default(autoincrement())
   description    String
   amount         Float
-  category       String?
+  type           TransactionType  @default(EXPENSE)
+  categoryId     Int?
+  category       Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
 
   dueDate        DateTime?
   paymentDate    DateTime?
   launchDate     DateTime   @default(now())
 
   isFixed        Boolean    @default(false)
-  paymentMethodId   String?
+  paymentMethodId   Int?
   paymentMethod     PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
 
   userId         String
@@ -19,4 +21,5 @@ model Expense {
 
   @@index([userId])
   @@index([paymentMethodId])
+  @@index([categoryId])
 }

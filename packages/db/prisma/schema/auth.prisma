@@ -10,6 +10,7 @@ model User {
   accounts      Account[]
   expenses      Expense[]
   paymentMethods PaymentMethod[]
+  category      Category[]
   role          String?   @default("user")
   lang          String?   @default("en")
 

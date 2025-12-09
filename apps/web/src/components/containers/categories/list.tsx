@@ -4,28 +4,36 @@ import { LuFilePen, LuTrash2 } from "react-icons/lu";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { trpc } from "@/utils/trpc";
-import { Button, Card, Spinner, Table, Text } from "@chakra-ui/react";
-import { PaymentMethodForm } from "./form";
+import {
+  Badge,
+  Button,
+  Card,
+  HStack,
+  Spinner,
+  Table,
+  Text,
+} from "@chakra-ui/react";
+import CategoriesForm from "./form";
+import { iconList } from "@/components/ui/icons-selector";
+import TypeTransactionBadge from "@/components/ui/type-transaction-badge";
 
-export default function PaymentMethodsPage() {
-  const { data, isLoading } = useQuery(
-    trpc.paymentMethods.getAll.queryOptions()
-  );
+export default function CategoriesList() {
+  const { data, isLoading } = useQuery(trpc.categories.getAll.queryOptions());
 
   const queryClient = useQueryClient();
 
   const deleteMutation = useMutation(
-    trpc.paymentMethods.delete.mutationOptions({
+    trpc.categories.delete.mutationOptions({
       onSuccess: () => {
         queryClient.invalidateQueries({
-          queryKey: [["paymentMethods", "getAll"]],
+          queryKey: [["categories", "getAll"]],
         });
       },
     })
   );
 
   return (
-    <Card.Root>
+    <Card.Root width="100%">
       <Card.Header
         display="flex"
         flexDirection="row"
@@ -34,12 +42,12 @@ export default function PaymentMethodsPage() {
         flexWrap="wrap"
       >
         <Text fontSize="lg" fontWeight="bold">
-          Payment Methods
+          Categories
         </Text>
-        <PaymentMethodForm
+        <CategoriesForm
           trigger={
             <Button size="sm" variant="solid">
-              <Text hideBelow="sm">Add Payment Method</Text>
+              <Text hideBelow="sm">Add Category</Text>
               <Text hideFrom="sm">+</Text>
             </Button>
           }
@@ -48,23 +56,40 @@ export default function PaymentMethodsPage() {
       <Card.Body>
         {isLoading && <Spinner />}
         {data && data.length === 0 && (
-          <Text>No payment methods found. Please add one.</Text>
+          <Text>No categories found. Please add one.</Text>
         )}
         {data && data?.length > 0 && (
           <Table.Root size="sm" variant="outline">
             <Table.Header>
               <Table.Row>
                 <Table.ColumnHeader>Name</Table.ColumnHeader>
-                <Table.ColumnHeader textAlign="end">Actions</Table.ColumnHeader>
+                <Table.ColumnHeader>Type</Table.ColumnHeader>
+                <Table.ColumnHeader>Budget</Table.ColumnHeader>
+                <Table.ColumnHeader textAlign="center">
+                  Actions
+                </Table.ColumnHeader>
               </Table.Row>
             </Table.Header>
             <Table.Body>
               {data?.map((item) => (
                 <Table.Row key={item.id}>
-                  <Table.Cell>{item.name}</Table.Cell>
-                  <Table.Cell textAlign="end">
-                    <PaymentMethodForm
-                      method={item}
+                  <Table.Cell align="center">
+                    <Badge
+                      variant="surface"
+                      size="sm"
+                      colorPalette={item.color ?? "current"}
+                    >
+                      {item.icon && iconList[item.icon]}
+                      {item.name}
+                    </Badge>
+                  </Table.Cell>
+                  <Table.Cell align="center">
+                    <TypeTransactionBadge type={item.type} />
+                  </Table.Cell>
+                  <Table.Cell align="center">R$ {item.budget}</Table.Cell>
+                  <Table.Cell textAlign="center">
+                    <CategoriesForm
+                      category={item}
                       trigger={
                         <Button size="sm" variant="ghost">
                           <LuFilePen />

@@ -8,7 +8,7 @@ import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { type ReactNode, use, useState } from "react";
 import z from "zod";
 
-export function PaymentMethodForm({
+export default function PaymentMethodForm({
   trigger,
   method,
 }: {

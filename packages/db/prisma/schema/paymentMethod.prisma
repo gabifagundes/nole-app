@@ -1,5 +1,5 @@
 model PaymentMethod {
-  id        String    @id @default(cuid())
+  id        Int     @id @default(autoincrement())
   name      String
   image     String?   // URL ou path da imagem
   userId    String

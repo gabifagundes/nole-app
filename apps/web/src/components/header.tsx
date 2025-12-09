@@ -14,7 +14,7 @@ export default function Header() {
   const privateLinks = [
     { to: "/dashboard", label: "Dashboard" },
     { to: "/todos", label: "Todos" },
-    { to: "/payment-methods", label: "Payment Methods" },
+    { to: "/expenses-config", label: "Expenses Configuration" },
   ] as const;
 
   return (

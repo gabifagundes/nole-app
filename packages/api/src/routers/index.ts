@@ -2,6 +2,7 @@ import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
 import { protectedProcedure, publicProcedure, router } from "../index";
 import { paymentMethodsRouter } from "./paymentMethods";
 import { todoRouter } from "./todo";
+import { CategoriesRouter } from "./category";
 
 export const appRouter = router({
   healthCheck: publicProcedure.query(() => {
@@ -15,6 +16,7 @@ export const appRouter = router({
   }),
   todo: todoRouter,
   paymentMethods: paymentMethodsRouter,
+  categories: CategoriesRouter,
 });
 
 export type AppRouter = typeof appRouter;

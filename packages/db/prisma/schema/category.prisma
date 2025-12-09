@@ -1,0 +1,21 @@
+model Category {
+  id        Int     @id @default(autoincrement())
+  name      String
+  color     String?
+  icon      String?
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expenses  Expense[]
+  budget    Float?
+  type      TransactionType    @default(EXPENSE)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
