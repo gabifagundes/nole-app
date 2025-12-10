@@ -22,3 +22,9 @@ export const appRouter = router({
 export type AppRouter = typeof appRouter;
 export type RouterInput = inferRouterInputs<AppRouter>;
 export type RouterOutput = inferRouterOutputs<AppRouter>;
+export type Pagination = {
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+};

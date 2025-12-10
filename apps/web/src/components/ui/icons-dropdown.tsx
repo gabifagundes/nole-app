@@ -5,7 +5,7 @@ import {
   useFilter,
   useListCollection,
 } from "@chakra-ui/react";
-import { iconList, Icons } from "./icons";
+import { iconList } from "./icons-selector";
 
 export const IconsDropdown = ({
   value,
@@ -49,7 +49,7 @@ export const IconsDropdown = ({
           {collection.items.map((item) => (
             <Combobox.Item item={item} key={item.value}>
               <Stack direction="row" align="center">
-                <Icons name={item.value} />
+                {item.value}
                 {item.label}
               </Stack>
               <Combobox.ItemIndicator />

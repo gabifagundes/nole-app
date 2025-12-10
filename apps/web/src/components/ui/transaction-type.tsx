@@ -7,21 +7,18 @@ enum TransactionType {
 }
 
 type TransactionTypeFieldProps = {
-  value: TransactionType;
+  value: typeof TransactionType;
   onChange: (value: TransactionType) => void;
 };
 
 const TransactionTypeField: React.FC<TransactionTypeFieldProps> = ({
-  value = "EXPENSE",
+  value = TransactionType.EXPENSE,
   onChange,
 }) => {
-  const transactionTypes = [
-    { value: "EXPENSE", label: "Expense" },
-    { value: "INCOME", label: "Income" },
-  ];
+  const transactionTypes = [TransactionType.EXPENSE, TransactionType.INCOME];
   return (
     <SegmentGroup.Root
-      value={value}
+      value={String(value)}
       onValueChange={(e) => e.value && onChange(e.value as TransactionType)}
     >
       <SegmentGroup.Indicator />

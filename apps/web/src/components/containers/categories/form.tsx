@@ -1,10 +1,7 @@
 "use client";
 
 import { ColorsDropdown } from "@/components/ui/colors-dropdown";
-import { IconsDropdown } from "@/components/ui/icons-dropdown";
 import IconsSelector from "@/components/ui/icons-selector";
-import TransactionTypeField from "@/components/ui/transaction-type";
-import { trpc } from "@/utils/trpc";
 import {
   Popover,
   Portal,
@@ -13,50 +10,36 @@ import {
   Input,
   Button,
   NumberInput,
+  InputGroup,
 } from "@chakra-ui/react";
 import type {
-  Categories,
+  Category,
   CreateCategories,
 } from "@nole-app/api/routers/category";
 import { useForm } from "@tanstack/react-form";
-import { useQueryClient, useMutation } from "@tanstack/react-query";
-import { type ReactNode, use, useState } from "react";
+import { DollarSign } from "lucide-react";
+import { type ReactNode, useEffect, useState } from "react";
 import z from "zod";
 
 export default function CategoriesForm({
   trigger,
   category,
+  onSubmit,
+  isLoading,
 }: {
   trigger: ReactNode;
-  category?: Categories;
+  onSubmit: (category: CreateCategories) => void;
+  isLoading: boolean;
+  category?: Category;
 }) {
   const [open, setOpen] = useState(false);
 
-  const queryClient = useQueryClient();
-
-  const updateMutation = useMutation(
-    trpc.categories.update.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["categories", "getAll"]],
-        });
-        form.reset();
-        setOpen(false);
-      },
-    })
-  );
-
-  const createMutation = useMutation(
-    trpc.categories.create.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["categories", "getAll"]],
-        });
-        form.reset();
-        setOpen(false);
-      },
-    })
-  );
+  useEffect(() => {
+    if (!isLoading) {
+      setOpen(false);
+      form.reset();
+    }
+  }, [isLoading]);
 
   const form = useForm({
     defaultValues: {
@@ -66,15 +49,8 @@ export default function CategoriesForm({
       type: category?.type ?? "EXPENSE",
       budget: category?.budget ?? 0,
     },
-    onSubmit: async ({ value }: { value: CreateCategories }) => {
-      if (category) {
-        updateMutation.mutate({
-          ...value,
-          id: category.id,
-        });
-        return;
-      }
-      createMutation.mutate(value);
+    onSubmit: (values) => {
+      onSubmit(values.value);
     },
     validators: {
       onSubmit: z.object({
@@ -112,12 +88,12 @@ export default function CategoriesForm({
                             <Field.Label htmlFor={field.name}>
                               Type <Field.RequiredIndicator />
                             </Field.Label>
-                            <TransactionTypeField
+                            {/* <TransactionTypeField
                               value={field.state.value}
                               onChange={(value) => {
                                 field.handleChange(value);
                               }}
-                            />
+                            /> */}
 
                             {!!errors.length &&
                               errors.map((error, index) => (
@@ -173,18 +149,14 @@ export default function CategoriesForm({
                               id={field.name}
                               name={field.name}
                               value={String(field.state.value)}
-                              formatOptions={{
-                                style: "currency",
-                                currency: "BRL",
-                                currencyDisplay: "code",
-                                currencySign: "standard",
-                              }}
                               onValueChange={({ value }) =>
                                 field.handleChange(Number(value))
                               }
                             >
                               <NumberInput.Control />
-                              <NumberInput.Input />
+                              <InputGroup startElement={<DollarSign />}>
+                                <NumberInput.Input />
+                              </InputGroup>
                             </NumberInput.Root>
 
                             {!!errors.length &&
@@ -244,9 +216,9 @@ export default function CategoriesForm({
                         variant="solid"
                         type="submit"
                         className="w-full"
-                        loading={createMutation.isPending}
+                        loading={isLoading}
                         loadingText="Saving..."
-                        disabled={createMutation.isPending}
+                        disabled={isLoading}
                       >
                         Save
                       </Button>

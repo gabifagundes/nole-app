@@ -1,6 +1,5 @@
 "use client";
 
-import { LuTrash2 } from "react-icons/lu";
 import { useState } from "react";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -15,6 +14,7 @@ import {
   Stack,
   VStack,
 } from "@chakra-ui/react";
+import { Trash2 } from "lucide-react";
 
 export default function TodosPage() {
   const [newTodoText, setNewTodoText] = useState("");
@@ -126,7 +126,7 @@ export default function TodosPage() {
                     onClick={() => handleDeleteTodo(todo.id)}
                     aria-label="Delete todo"
                   >
-                    <LuTrash2 />
+                    <Trash2 />
                   </Button>
                 </CheckboxCard.Control>
               </CheckboxCard.Root>

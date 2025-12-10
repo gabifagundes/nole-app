@@ -2,16 +2,49 @@ import { TRPCError } from "@trpc/server";
 import z from "zod";
 import prisma from "@nole-app/db";
 import { protectedProcedure, router } from "../index";
-import type { RouterOutput } from ".";
+import type { Pagination, RouterInput, RouterOutput } from ".";
 
 export const paymentMethodsRouter = router({
-  getAll: protectedProcedure.query(async () => {
-    return await prisma.paymentMethod.findMany({
-      orderBy: {
-        id: "asc",
-      },
-    });
-  }),
+  getAll: protectedProcedure
+    .input(
+      z
+        .object({
+          page: z.number().min(1).default(1),
+          pageSize: z.number().min(1).max(100).default(10),
+          search: z.string().optional(),
+        })
+        .optional()
+    )
+    .query(async ({ input }) => {
+      const { page = 1, pageSize = 10, search } = input || {};
+      const skip = (page - 1) * pageSize;
+
+      const [paymentMethods, total] = await Promise.all([
+        prisma.paymentMethod.findMany({
+          where: {
+            name: { contains: search, mode: "insensitive" },
+          },
+          orderBy: { name: "asc" },
+          skip,
+          take: pageSize,
+        }),
+        prisma.paymentMethod.count({
+          where: { name: { contains: search, mode: "insensitive" } },
+        }),
+      ]);
+
+      const pagination: Pagination = {
+        total,
+        page,
+        pageSize,
+        totalPages: Math.ceil(total / pageSize),
+      };
+
+      return {
+        paymentMethods,
+        pagination,
+      };
+    }),
 
   getById: protectedProcedure
     .input(z.object({ id: z.number() }))
@@ -60,4 +93,7 @@ export const paymentMethodsRouter = router({
     }),
 });
 
-export type PaymentMethods = RouterOutput["paymentMethods"]["getById"];
+export type PaymentMethods = RouterOutput["paymentMethods"]["getAll"];
+export type PaymentMethod = RouterOutput["paymentMethods"]["getById"];
+export type CreatePaymentMethod = RouterInput["paymentMethods"]["create"];
+export type UpdatePaymentMethod = RouterInput["paymentMethods"]["update"];

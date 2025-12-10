@@ -2,7 +2,7 @@ import { TRPCError } from "@trpc/server";
 import z from "zod";
 import prisma, { TransactionType } from "@nole-app/db";
 import { protectedProcedure, router } from "../index";
-import type { RouterInput, RouterOutput } from ".";
+import type { Pagination, RouterInput, RouterOutput } from ".";
 
 export const CategoriesRouter = router({
   getAll: protectedProcedure
@@ -18,28 +18,31 @@ export const CategoriesRouter = router({
     .query(async ({ input }) => {
       const { page = 1, pageSize = 10, search } = input || {};
       const skip = (page - 1) * pageSize;
-      const where = {
-        ...(search && { name: { contains: search, mode: "insensitive" } }),
-      };
 
       const [categories, total] = await Promise.all([
         prisma.category.findMany({
-          where,
+          where: {
+            name: { contains: search, mode: "insensitive" },
+          },
           orderBy: { name: "asc" },
-          skip, // Pular registros
-          take: pageSize, // Quantos pegar
+          skip,
+          take: pageSize,
         }),
-        prisma.category.count({ where }), // Total para calcular páginas
+        prisma.category.count({
+          where: { name: { contains: search, mode: "insensitive" } },
+        }),
       ]);
+
+      const pagination: Pagination = {
+        total,
+        page,
+        pageSize,
+        totalPages: Math.ceil(total / pageSize),
+      };
 
       return {
         categories,
-        pagination: {
-          total,
-          page,
-          pageSize,
-          totalPages: Math.ceil(total / pageSize),
-        },
+        pagination,
       };
     }),
   getById: protectedProcedure
@@ -110,7 +113,9 @@ export const CategoriesRouter = router({
     }),
 });
 
-export type Categories = RouterOutput["categories"]["getById"];
+export type Category = RouterOutput["categories"]["getById"];
+export type Categories = RouterOutput["categories"]["getAll"];
 export type CreateCategories = RouterInput["categories"]["create"];
+export type UpdateCategories = RouterInput["categories"]["update"];
 
 export { TransactionType };

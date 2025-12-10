@@ -2,57 +2,42 @@
 
 import { trpc } from "@/utils/trpc";
 import { Popover, Portal, Stack, Field, Input, Button } from "@chakra-ui/react";
-import type { PaymentMethods } from "@nole-app/api/routers/paymentMethods";
+import type {
+  CreatePaymentMethod,
+  PaymentMethod,
+  PaymentMethods,
+} from "@nole-app/api/routers/paymentMethods";
 import { useForm } from "@tanstack/react-form";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
-import { type ReactNode, use, useState } from "react";
+import { type ReactNode, use, useEffect, useState } from "react";
 import z from "zod";
 
 export default function PaymentMethodForm({
   trigger,
   method,
+  onSubmit,
+  isLoading,
 }: {
   trigger: ReactNode;
-  method?: PaymentMethods;
+  onSubmit: (method: CreatePaymentMethod) => void;
+  isLoading: boolean;
+  method?: PaymentMethod;
 }) {
   const [open, setOpen] = useState(false);
 
-  const queryClient = useQueryClient();
-
-  const updateMutation = useMutation(
-    trpc.paymentMethods.update.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["paymentMethods", "getAll"]],
-        });
-        form.reset();
-        setOpen(false);
-      },
-    })
-  );
-
-  const createMutation = useMutation(
-    trpc.paymentMethods.create.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["paymentMethods", "getAll"]],
-        });
-        form.reset();
-        setOpen(false);
-      },
-    })
-  );
+  useEffect(() => {
+    if (!isLoading) {
+      setOpen(false);
+      form.reset();
+    }
+  }, [isLoading]);
 
   const form = useForm({
     defaultValues: {
       name: method?.name ?? "",
     },
-    onSubmit: async ({ value }) => {
-      if (method) {
-        updateMutation.mutate({ id: method.id, name: value.name });
-        return;
-      }
-      createMutation.mutate({ name: value.name });
+    onSubmit: (values) => {
+      onSubmit(values.value);
     },
     validators: {
       onSubmit: z.object({
@@ -113,9 +98,9 @@ export default function PaymentMethodForm({
                         variant="solid"
                         type="submit"
                         className="w-full"
-                        loading={createMutation.isPending}
+                        loading={isLoading}
                         loadingText="Saving..."
-                        disabled={createMutation.isPending}
+                        disabled={isLoading}
                       >
                         Save
                       </Button>
