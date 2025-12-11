@@ -16,29 +16,23 @@ export default function Categories() {
   const [pageSize] = useState(DEFAULT_PAGE_SIZE);
   const [search, setSearch] = useState("");
   const queryClient = useQueryClient();
-  const { data } = useQuery(
-    trpc.categories.getAll.queryOptions({ page, pageSize, search })
-  );
+  const { data } = trpc.categories.getAll.useQuery({ page, pageSize, search });
 
-  const updateMutation = useMutation(
-    trpc.categories.update.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["categories", "getAll"]],
-        });
-      },
-    })
-  );
+  const updateMutation = trpc.categories.update.useMutation({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [["categories", "getAll"]],
+      });
+    },
+  });
 
-  const createMutation = useMutation(
-    trpc.categories.create.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["categories", "getAll"]],
-        });
-      },
-    })
-  );
+  const createMutation = trpc.categories.create.useMutation({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [["categories", "getAll"]],
+      });
+    },
+  });
 
   return (
     <Card.Root width="100%">

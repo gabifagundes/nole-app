@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { trpc } from "@/utils/trpc";
 import {
   Button,
   Card,
@@ -15,37 +14,29 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { Trash2 } from "lucide-react";
+import { trpc } from "@/utils/trpc";
 
 export default function TodosPage() {
   const [newTodoText, setNewTodoText] = useState("");
 
-  const {
-    data = [],
-    isLoading,
-    refetch,
-  } = useQuery(trpc.todo.getAll.queryOptions());
-  const createMutation = useMutation(
-    trpc.todo.create.mutationOptions({
-      onSuccess: () => {
-        refetch();
-        setNewTodoText("");
-      },
-    })
-  );
-  const toggleMutation = useMutation(
-    trpc.todo.toggle.mutationOptions({
-      onSuccess: () => {
-        refetch();
-      },
-    })
-  );
-  const deleteMutation = useMutation(
-    trpc.todo.delete.mutationOptions({
-      onSuccess: () => {
-        refetch();
-      },
-    })
-  );
+  const { data, isLoading, refetch } = trpc.todo.getAll.useQuery();
+  const createMutation = trpc.todo.create.useMutation({
+    onSuccess: () => {
+      refetch();
+      setNewTodoText("");
+    },
+  });
+  const toggleMutation = trpc.todo.toggle.useMutation({
+    onSuccess: () => {
+      refetch();
+    },
+  });
+
+  const deleteMutation = trpc.todo.delete.useMutation({
+    onSuccess: () => {
+      refetch();
+    },
+  });
 
   const handleAddTodo = (e: React.FormEvent) => {
     e.preventDefault();

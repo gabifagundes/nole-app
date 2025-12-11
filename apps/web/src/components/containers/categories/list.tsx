@@ -81,15 +81,13 @@ export default function CategoriesList({
 
   const queryClient = useQueryClient();
 
-  const deleteMutation = useMutation(
-    trpc.categories.delete.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["categories", "getAll"]],
-        });
-      },
-    })
-  );
+  const deleteMutation = trpc.categories.delete.useMutation({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [["categories", "getAll"]],
+      });
+    },
+  });
 
   if (!data?.categories)
     return <Text>No categories found. Please add one.</Text>;

@@ -14,39 +14,31 @@ export default function PaymentsMethods() {
   const [pageSize] = useState(DEFAULT_PAGE_SIZE);
   const [search, setSearch] = useState("");
   const queryClient = useQueryClient();
-  const { data, isLoading } = useQuery(
-    trpc.paymentMethods.getAll.queryOptions()
-  );
+  const { data, isLoading } = trpc.paymentMethods.getAll.useQuery();
 
-  const updateMutation = useMutation(
-    trpc.paymentMethods.update.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["paymentMethods", "getAll"]],
-        });
-      },
-    })
-  );
+  const updateMutation = trpc.paymentMethods.update.useMutation({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [["paymentMethods", "getAll"]],
+      });
+    },
+  });
 
-  const createMutation = useMutation(
-    trpc.paymentMethods.create.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["paymentMethods", "getAll"]],
-        });
-      },
-    })
-  );
+  const createMutation = trpc.paymentMethods.create.useMutation({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [["paymentMethods", "getAll"]],
+      });
+    },
+  });
 
-  const deleteMutation = useMutation(
-    trpc.paymentMethods.delete.mutationOptions({
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: [["paymentMethods", "getAll"]],
-        });
-      },
-    })
-  );
+  const deleteMutation = trpc.paymentMethods.delete.useMutation({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [["paymentMethods", "getAll"]],
+      });
+    },
+  });
 
   return (
     <Card.Root width="100%">

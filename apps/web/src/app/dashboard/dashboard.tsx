@@ -8,7 +8,7 @@ export default function Dashboard({
 }: {
   session: typeof authClient.$Infer.Session;
 }) {
-  const privateData = useQuery(trpc.privateData.queryOptions());
+  const privateData = trpc.privateData.useQuery();
 
   return (
     <>
