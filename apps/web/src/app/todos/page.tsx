@@ -19,11 +19,15 @@ import { Trash2 } from "lucide-react";
 export default function TodosPage() {
   const [newTodoText, setNewTodoText] = useState("");
 
-  const todos = useQuery(trpc.todo.getAll.queryOptions());
+  const {
+    data = [],
+    isLoading,
+    refetch,
+  } = useQuery(trpc.todo.getAll.queryOptions());
   const createMutation = useMutation(
     trpc.todo.create.mutationOptions({
       onSuccess: () => {
-        todos.refetch();
+        refetch();
         setNewTodoText("");
       },
     })
@@ -31,14 +35,14 @@ export default function TodosPage() {
   const toggleMutation = useMutation(
     trpc.todo.toggle.mutationOptions({
       onSuccess: () => {
-        todos.refetch();
+        refetch();
       },
     })
   );
   const deleteMutation = useMutation(
     trpc.todo.delete.mutationOptions({
       onSuccess: () => {
-        todos.refetch();
+        refetch();
       },
     })
   );
@@ -85,15 +89,15 @@ export default function TodosPage() {
           </Stack>
         </form>
 
-        {todos.isLoading ? (
+        {isLoading ? (
           <div className="flex justify-center py-4">
             <Spinner />
           </div>
-        ) : todos.data?.length === 0 ? (
+        ) : data.length === 0 ? (
           <p className="py-4 text-center">No todos yet. Add one above!</p>
         ) : (
           <VStack spaceY={2} align="stretch">
-            {todos.data?.map((todo) => (
+            {data.map((todo) => (
               <CheckboxCard.Root
                 key={todo.id}
                 checked={todo.completed}
