@@ -10,9 +10,7 @@
   },
   "type": "module",
   "scripts": {},
-  "devDependencies": {
-    "@nole-app/config": "workspace:*"
-  },
+  "devDependencies": {},
   "peerDependencies": {
     "typescript": "^5"
   },

@@ -17,8 +17,7 @@
     "db:migrate": "prisma migrate dev"
   },
   "devDependencies": {
-    "prisma": "^7.0.1",
-    "@nole-app/config": "workspace:*"
+    "prisma": "^7.0.1"
   },
   "peerDependencies": {
     "typescript": "^5"
