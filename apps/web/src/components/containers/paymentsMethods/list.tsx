@@ -5,9 +5,10 @@ import { LuFilePen, LuTrash2 } from "react-icons/lu";
 import { Button, Table } from "@chakra-ui/react";
 import PaymentMethodForm from "./form";
 import type {
+  PaymentMethod,
   PaymentMethods,
-  UpdatePaymentMethod,
-} from "@nole-app/api/routers/paymentMethods";
+  UpdatePaymentMethods,
+} from "@/utils/trpc";
 
 export default function PaymentMethodsList({
   data,
@@ -16,8 +17,8 @@ export default function PaymentMethodsList({
   isLoading,
 }: {
   data: PaymentMethods | undefined;
-  onUpdate: (paymentMethod: UpdatePaymentMethod) => void;
-  onDelete: (paymentMethod: UpdatePaymentMethod) => void;
+  onUpdate: (paymentMethod: UpdatePaymentMethods) => void;
+  onDelete: (paymentMethod: UpdatePaymentMethods) => void;
   isLoading: boolean;
 }) {
   return (
@@ -29,12 +30,14 @@ export default function PaymentMethodsList({
         </Table.Row>
       </Table.Header>
       <Table.Body>
-        {data?.paymentMethods.map((item) => (
+        {data?.paymentMethods.map((item: PaymentMethod) => (
           <Table.Row key={item.id}>
             <Table.Cell>{item.name}</Table.Cell>
             <Table.Cell textAlign="end">
               <PaymentMethodForm
-                onSubmit={(method) => onUpdate({ ...method, id: item.id })}
+                onSubmit={(method) =>
+                  onUpdate({ ...method, id: item.id, image: null })
+                }
                 isLoading={isLoading}
                 method={item}
                 trigger={

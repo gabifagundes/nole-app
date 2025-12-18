@@ -42,3 +42,18 @@ export enum TransactionType {
   EXPENSE = "EXPENSE",
   INCOME = "INCOME",
 }
+
+export type PaymentMethod = NonNullable<
+  inferRouterOutputs<AppRouter>["paymentMethods"]["getById"]
+>;
+export type PaymentMethods =
+  inferRouterOutputs<AppRouter>["paymentMethods"]["getAll"];
+export type CreatePaymentMethods = Omit<
+  inferRouterOutputs<AppRouter>["paymentMethods"]["create"],
+  "id" | "createdAt" | "updatedAt" | "userId"
+>;
+
+export type UpdatePaymentMethods = Omit<
+  inferRouterOutputs<AppRouter>["paymentMethods"]["update"],
+  "createdAt" | "updatedAt" | "userId"
+>;

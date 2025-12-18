@@ -65,8 +65,8 @@ export default function PaymentsMethods() {
           <VStack>
             <PaymentMethodsList
               data={data}
-              onUpdate={(values) => updateMutation.mutate(values)}
-              onDelete={(values) => deleteMutation.mutate(values)}
+              onUpdate={({ id, name }) => updateMutation.mutate({ id, name })}
+              onDelete={({ id }) => deleteMutation.mutate({ id })}
               isLoading={updateMutation.isPending || deleteMutation.isPending}
             />
           </VStack>
