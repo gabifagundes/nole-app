@@ -19,8 +19,8 @@
   "scripts": {
     "dev": "bun run --filter '*' dev",
     "build:web": "bun run --filter web build",
-    "build:server": "bun run --filter server build",
-    "build:start": "bun run --filter server start",
+    "build:server": "bun run --filter server compile",
+    "build:start": "bun run ./apps/server start",
     "check-types": "bun run --filter '*' check-types",
     "dev:native": "bun run --filter native dev",
     "dev:web": "bun run --filter web dev",
