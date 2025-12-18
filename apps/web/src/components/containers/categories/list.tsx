@@ -2,31 +2,14 @@
 
 import { LuFilePen, LuTrash2 } from "react-icons/lu";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { trpc } from "@/utils/trpc";
-import {
-  Badge,
-  Button,
-  ButtonGroup,
-  Card,
-  HStack,
-  IconButton,
-  Pagination,
-  Progress,
-  SkeletonText,
-  Spinner,
-  Table,
-  Text,
-  VStack,
-} from "@chakra-ui/react";
+import { Badge, Button, SkeletonText, Table, Text } from "@chakra-ui/react";
 import CategoriesForm from "./form";
 import { iconList } from "@/components/ui/icons-selector";
 import TypeTransactionBadge from "@/components/ui/type-transaction-badge";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
 import type {
   Categories,
-  CreateCategories,
   UpdateCategories,
 } from "@nole-app/api/routers/category";
 
@@ -75,10 +58,6 @@ export default function CategoriesList({
   onUpdate: (category: UpdateCategories) => void;
   isLoading: boolean;
 }) {
-  const [page, setPage] = useState(1);
-  const [pageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [search, setSearch] = useState("");
-
   const queryClient = useQueryClient();
 
   const deleteMutation = trpc.categories.delete.useMutation({

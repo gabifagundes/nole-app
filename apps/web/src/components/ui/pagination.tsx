@@ -6,7 +6,6 @@ import {
 } from "@chakra-ui/react";
 import type { Pagination as PaginationType } from "@nole-app/api/routers/index";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import React from "react";
 
 export default function Pagination({
   pagination,

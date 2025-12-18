@@ -2,15 +2,12 @@
 
 import { LuFilePen, LuTrash2 } from "react-icons/lu";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { trpc } from "@/utils/trpc";
-import { Button, Card, Spinner, Table, Text } from "@chakra-ui/react";
+import { Button, Table } from "@chakra-ui/react";
 import PaymentMethodForm from "./form";
 import type {
   PaymentMethods,
   UpdatePaymentMethod,
 } from "@nole-app/api/routers/paymentMethods";
-import { is } from "zod/v4/locales";
 
 export default function PaymentMethodsList({
   data,

@@ -1,9 +1,6 @@
 "use client";
 
 import { Stack } from "@chakra-ui/react";
-import { trpc } from "@/utils/trpc";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import Categories from "./categories";
 import PaymentMethods from "./payments-methods";
 

@@ -1,4 +1,4 @@
-import React, { type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { IconButton, Stack } from "@chakra-ui/react";
 import { HouseHeart, Shirt, Store } from "lucide-react";
 

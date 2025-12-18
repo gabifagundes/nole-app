@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../index.css";
-import { Head, Html, Main, NextScript } from "next/document";
 import Providers from "@/components/providers";
 import AppLayout from "@/components/app-layout";
 

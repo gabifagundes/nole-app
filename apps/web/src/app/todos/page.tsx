@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 
-import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   Button,
   Card,
-  CardBody,
   CheckboxCard,
   Input,
   Spinner,
@@ -84,11 +82,11 @@ export default function TodosPage() {
           <div className="flex justify-center py-4">
             <Spinner />
           </div>
-        ) : data.length === 0 ? (
+        ) : data?.length === 0 ? (
           <p className="py-4 text-center">No todos yet. Add one above!</p>
         ) : (
           <VStack spaceY={2} align="stretch">
-            {data.map((todo) => (
+            {data?.map((todo) => (
               <CheckboxCard.Root
                 key={todo.id}
                 checked={todo.completed}

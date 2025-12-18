@@ -1,15 +1,12 @@
 "use client";
 
-import { trpc } from "@/utils/trpc";
 import { Popover, Portal, Stack, Field, Input, Button } from "@chakra-ui/react";
 import type {
   CreatePaymentMethod,
   PaymentMethod,
-  PaymentMethods,
 } from "@nole-app/api/routers/paymentMethods";
 import { useForm } from "@tanstack/react-form";
-import { useQueryClient, useMutation } from "@tanstack/react-query";
-import { type ReactNode, use, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import z from "zod";
 
 export default function PaymentMethodForm({
@@ -81,7 +78,7 @@ export default function PaymentMethodForm({
                               }
                             />
                             {!!errors.length &&
-                              errors.map((error, index) => (
+                              errors.map((error) => (
                                 <Field.ErrorText key={error?.message}>
                                   {error?.message}
                                 </Field.ErrorText>
@@ -93,7 +90,7 @@ export default function PaymentMethodForm({
                   </form.Field>
 
                   <form.Subscribe>
-                    {(state) => (
+                    {() => (
                       <Button
                         variant="solid"
                         type="submit"

@@ -1,27 +1,27 @@
 "use client";
 
-import { Box, Container, Theme, Toaster } from "@chakra-ui/react";
+import { Box, Container, Theme } from "@chakra-ui/react";
 import Header from "./header";
-import { authClient } from "@/lib/auth-client";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+// import { authClient } from "@/lib/auth-client";
+// import { usePathname, useRouter } from "next/navigation";
+// import { useEffect } from "react";
 
-function SessionWatcher({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const { data: session, error } = authClient.useSession();
+// function SessionWatcher({ children }: { children: React.ReactNode }) {
+//   const router = useRouter();
+//   const pathname = usePathname();
+//   const { data: session, error } = authClient.useSession();
 
-  useEffect(() => {
-    const publicPaths = ["/", "/login"];
-    const isPublicPath = publicPaths.includes(pathname);
+//   useEffect(() => {
+//     const publicPaths = ["/", "/login"];
+//     const isPublicPath = publicPaths.includes(pathname);
 
-    if ((error || !session) && !isPublicPath) {
-      router.push("/login");
-    }
-  }, [session, error, router, pathname]);
+//     if ((error || !session) && !isPublicPath) {
+//       router.push("/login");
+//     }
+//   }, [session, error, router, pathname]);
 
-  return <>{children}</>;
-}
+//   return <>{children}</>;
+// }
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (

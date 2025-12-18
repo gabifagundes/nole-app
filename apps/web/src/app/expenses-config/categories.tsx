@@ -1,12 +1,10 @@
 "use client";
-import { authClient } from "@/lib/auth-client";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { trpc } from "@/utils/trpc";
 import { useState } from "react";
 import { CategoriesForm, CategoriesList } from "@/components/containers";
 import { CategoriesListLoading } from "@/components/containers/categories/list";
 import { Button, Card, Text, VStack } from "@chakra-ui/react";
-import PaginationComponent from "@/components/ui/pagination";
 import Pagination from "@/components/ui/pagination";
 
 const DEFAULT_PAGE_SIZE = 10;
@@ -14,7 +12,7 @@ const DEFAULT_PAGE_SIZE = 10;
 export default function Categories() {
   const [page, setPage] = useState(1);
   const [pageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [search, setSearch] = useState("");
+  const [search] = useState("");
   const queryClient = useQueryClient();
   const { data } = trpc.categories.getAll.useQuery({ page, pageSize, search });
 

@@ -1,20 +1,13 @@
 "use client";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { trpc } from "@/utils/trpc";
-import { useState } from "react";
 import { PaymentMethodForm, PaymentMethodsList } from "@/components/containers";
 import { CategoriesListLoading } from "@/components/containers/categories/list";
 import { Button, Card, Text, VStack } from "@chakra-ui/react";
-import Pagination from "@/components/ui/pagination";
-
-const DEFAULT_PAGE_SIZE = 10;
 
 export default function PaymentsMethods() {
-  const [page, setPage] = useState(1);
-  const [pageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [search, setSearch] = useState("");
   const queryClient = useQueryClient();
-  const { data, isLoading } = trpc.paymentMethods.getAll.useQuery();
+  const { data } = trpc.paymentMethods.getAll.useQuery();
 
   const updateMutation = trpc.paymentMethods.update.useMutation({
     onSuccess: () => {
@@ -75,10 +68,6 @@ export default function PaymentsMethods() {
               onUpdate={(values) => updateMutation.mutate(values)}
               onDelete={(values) => deleteMutation.mutate(values)}
               isLoading={updateMutation.isPending || deleteMutation.isPending}
-            />
-            <Pagination
-              pagination={data.pagination}
-              onChange={(page) => setPage(page)}
             />
           </VStack>
         )}

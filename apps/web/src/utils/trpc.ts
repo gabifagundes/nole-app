@@ -1,5 +1,4 @@
 import { QueryCache, QueryClient } from "@tanstack/react-query";
-import { createTRPCClient, httpBatchLink } from "@trpc/client";
 import { toaster } from "@/components/ui/toaster";
 import type { AppRouter } from "@nole-app/api";
 

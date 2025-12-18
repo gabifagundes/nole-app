@@ -96,7 +96,7 @@ export default function CategoriesForm({
                             /> */}
 
                             {!!errors.length &&
-                              errors.map((error, index) => (
+                              errors.map((error) => (
                                 <Field.ErrorText key={error?.message}>
                                   {error?.message}
                                 </Field.ErrorText>
@@ -126,7 +126,7 @@ export default function CategoriesForm({
                               }
                             />
                             {!!errors.length &&
-                              errors.map((error, index) => (
+                              errors.map((error) => (
                                 <Field.ErrorText key={error?.message}>
                                   {error?.message}
                                 </Field.ErrorText>
@@ -160,7 +160,7 @@ export default function CategoriesForm({
                             </NumberInput.Root>
 
                             {!!errors.length &&
-                              errors.map((error, index) => (
+                              errors.map((error) => (
                                 <Field.ErrorText key={error?.message}>
                                   {error?.message}
                                 </Field.ErrorText>
@@ -184,7 +184,7 @@ export default function CategoriesForm({
                             <ColorsDropdown
                               value={[field.state.value]}
                               onChange={(value) => {
-                                field.handleChange(value[0]);
+                                field.handleChange(String(value[0]));
                               }}
                             />
                           </Field.Root>
@@ -211,7 +211,7 @@ export default function CategoriesForm({
                     }}
                   </form.Field>
                   <form.Subscribe>
-                    {(state) => (
+                    {() => (
                       <Button
                         variant="solid"
                         type="submit"

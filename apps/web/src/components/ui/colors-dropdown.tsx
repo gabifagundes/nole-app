@@ -1,18 +1,6 @@
 "use client";
 
-import {
-  ColorPicker,
-  createListCollection,
-  HStack,
-  parseColor,
-  Portal,
-  Select,
-  Stack,
-  useSelect,
-  type Color,
-} from "@chakra-ui/react";
-import React, { useMemo, useState } from "react";
-import { set } from "zod";
+import { createListCollection, Select } from "@chakra-ui/react";
 
 const colors = createListCollection({
   items: [

@@ -1,6 +1,5 @@
 import {
   Combobox,
-  Portal,
   Stack,
   useFilter,
   useListCollection,
