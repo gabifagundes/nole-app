@@ -30,7 +30,7 @@
     "db:migrate": "bun run --filter @nole-app/db db:migrate",
     "db:seed": "bun run --filter @nole-app/db db:seed"
   },
-  "packageManager": "bun@1.3.3",
+  "packageManager": "bun@1.3.5",
   "dependencies": {
     "dotenv": "^17.2.2",
     "next": "16.0.10",
