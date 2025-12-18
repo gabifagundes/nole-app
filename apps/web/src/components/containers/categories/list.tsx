@@ -3,15 +3,16 @@
 import { LuFilePen, LuTrash2 } from "react-icons/lu";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { trpc } from "@/utils/trpc";
+import {
+  trpc,
+  type Categories,
+  type Category,
+  type UpdateCategories,
+} from "@/utils/trpc";
 import { Badge, Button, SkeletonText, Table, Text } from "@chakra-ui/react";
 import CategoriesForm from "./form";
 import { iconList } from "@/components/ui/icons-selector";
 import TypeTransactionBadge from "@/components/ui/type-transaction-badge";
-import type {
-  Categories,
-  UpdateCategories,
-} from "@nole-app/api/routers/category";
 
 const DEFAULT_PAGE_SIZE = 10;
 
@@ -82,13 +83,13 @@ export default function CategoriesList({
       </Table.Header>
 
       <Table.Body>
-        {data?.categories.map((category) => (
+        {data.categories.map((category: Category) => (
           <Table.Row key={category.id}>
             <Table.Cell align="center">
               <Badge
                 variant="surface"
                 size="sm"
-                colorPalette={category.color ?? "current"}
+                colorPalette={category?.color ?? "current"}
               >
                 {category.icon && iconList[category.icon]}
                 {category.name}
@@ -101,7 +102,13 @@ export default function CategoriesList({
             <Table.Cell textAlign="center">
               <CategoriesForm
                 category={category}
-                onSubmit={(values) => onUpdate({ ...values, id: category.id })}
+                onSubmit={(values) => {
+                  const updateValues: UpdateCategories = {
+                    ...values,
+                    id: category.id,
+                  };
+                  onUpdate(updateValues);
+                }}
                 isLoading={isLoading}
                 trigger={
                   <Button size="sm" variant="ghost">

@@ -12,7 +12,7 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { Trash2 } from "lucide-react";
-import { trpc } from "@/utils/trpc";
+import { trpc, type Todos } from "@/utils/trpc";
 
 export default function TodosPage() {
   const [newTodoText, setNewTodoText] = useState("");
@@ -86,7 +86,7 @@ export default function TodosPage() {
           <p className="py-4 text-center">No todos yet. Add one above!</p>
         ) : (
           <VStack spaceY={2} align="stretch">
-            {data?.map((todo) => (
+            {data?.map((todo: Todos) => (
               <CheckboxCard.Root
                 key={todo.id}
                 checked={todo.completed}

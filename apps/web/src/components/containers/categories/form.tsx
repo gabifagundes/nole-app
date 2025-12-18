@@ -1,7 +1,11 @@
 "use client";
-
 import { ColorsDropdown } from "@/components/ui/colors-dropdown";
 import IconsSelector from "@/components/ui/icons-selector";
+import {
+  TransactionType,
+  type Category,
+  type CreateCategories,
+} from "@/utils/trpc";
 import {
   Popover,
   Portal,
@@ -12,10 +16,6 @@ import {
   NumberInput,
   InputGroup,
 } from "@chakra-ui/react";
-import type {
-  Category,
-  CreateCategories,
-} from "@nole-app/api/routers/category";
 import { useForm } from "@tanstack/react-form";
 import { DollarSign } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
@@ -44,7 +44,7 @@ export default function CategoriesForm({
   const form = useForm({
     defaultValues: {
       name: category?.name ?? "",
-      icon: category?.icon ?? "",
+      icon: category?.icon ?? null,
       color: category?.color ?? "blue",
       type: category?.type ?? "EXPENSE",
       budget: category?.budget ?? 0,
@@ -55,9 +55,9 @@ export default function CategoriesForm({
     validators: {
       onSubmit: z.object({
         name: z.string().min(2, "Name must be at least 2 characters"),
-        icon: z.string(),
+        icon: z.string().nullable(),
         color: z.string(),
-        type: z.enum(["INCOME", "EXPENSE"]),
+        type: z.enum(TransactionType),
         budget: z.number(),
       }),
     },

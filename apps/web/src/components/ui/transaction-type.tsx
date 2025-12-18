@@ -1,10 +1,6 @@
+import { TransactionType } from "@/utils/trpc";
 import { SegmentGroup } from "@chakra-ui/react";
 import React from "react";
-
-enum TransactionType {
-  EXPENSE = "EXPENSE",
-  INCOME = "INCOME",
-}
 
 type TransactionTypeFieldProps = {
   value: typeof TransactionType;

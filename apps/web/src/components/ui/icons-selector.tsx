@@ -12,7 +12,7 @@ const IconsSelector = ({
   value,
   onClick,
 }: {
-  value: string;
+  value: string | null;
   onClick: (value: string) => void;
 }) => {
   const keys = Object.keys(iconList);

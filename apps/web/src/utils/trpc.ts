@@ -3,6 +3,7 @@ import { toaster } from "@/components/ui/toaster";
 import type { AppRouter } from "@nole-app/api";
 
 import { createTRPCReact } from "@trpc/react-query";
+import type { inferRouterOutputs } from "@trpc/server";
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -21,3 +22,23 @@ export const queryClient = new QueryClient({
 });
 
 export const trpc = createTRPCReact<AppRouter>();
+
+export type Todos = inferRouterOutputs<AppRouter>["todo"]["toggle"];
+export type Category = NonNullable<
+  inferRouterOutputs<AppRouter>["categories"]["getById"]
+>;
+export type Categories = inferRouterOutputs<AppRouter>["categories"]["getAll"];
+export type CreateCategories = Omit<
+  inferRouterOutputs<AppRouter>["categories"]["create"],
+  "id" | "createdAt" | "updatedAt" | "userId"
+>;
+
+export type UpdateCategories = Omit<
+  inferRouterOutputs<AppRouter>["categories"]["update"],
+  "createdAt" | "updatedAt" | "userId"
+>;
+
+export enum TransactionType {
+  EXPENSE = "EXPENSE",
+  INCOME = "INCOME",
+}

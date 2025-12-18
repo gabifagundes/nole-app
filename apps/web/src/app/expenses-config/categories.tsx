@@ -45,8 +45,8 @@ export default function Categories() {
           Categories
         </Text>
         <CategoriesForm
-          onSubmit={(values) => {
-            createMutation.mutate(values);
+          onSubmit={({ budget, color, name, icon, type }) => {
+            createMutation.mutate({ budget, color, name, icon, type });
           }}
           isLoading={createMutation.isPending}
           trigger={
@@ -64,7 +64,16 @@ export default function Categories() {
           <VStack>
             <CategoriesList
               data={data}
-              onUpdate={(values) => updateMutation.mutate(values)}
+              onUpdate={({ budget, color, name, icon, type, id }) =>
+                updateMutation.mutate({
+                  budget,
+                  color,
+                  name,
+                  icon,
+                  type,
+                  id,
+                })
+              }
               isLoading={updateMutation.isPending}
             />
             <Pagination
