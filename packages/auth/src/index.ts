@@ -1,7 +1,6 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "@nole-app/db";
-import { nextCookies } from "better-auth/next-js";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -25,12 +24,13 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 3, // 3 hours
     updateAge: 60 * 60 * 2, // 1 day (every 1 day the session expiration is updated)
   },
-  plugins: [nextCookies()],
+  plugins: [],
   trustedOrigins: [process.env.CORS_ORIGIN || ""],
   emailAndPassword: {
     enabled: true,
   },
   advanced: {
+    useSecureCookies: true,
     defaultCookieAttributes: {
       sameSite: "none",
       secure: true,
