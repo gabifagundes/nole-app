@@ -15,13 +15,14 @@ export const CategoriesRouter = router({
         })
         .optional()
     )
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       const { page = 1, pageSize = 10, search } = input || {};
       const skip = (page - 1) * pageSize;
 
       const [categories, total] = await Promise.all([
         prisma.category.findMany({
           where: {
+            userId: ctx.session.user.id,
             name: { contains: search, mode: "insensitive" },
           },
           orderBy: { name: "asc" },
@@ -29,7 +30,10 @@ export const CategoriesRouter = router({
           take: pageSize,
         }),
         prisma.category.count({
-          where: { name: { contains: search, mode: "insensitive" } },
+          where: {
+            userId: ctx.session.user.id,
+            name: { contains: search, mode: "insensitive" },
+          },
         }),
       ]);
 
@@ -47,9 +51,12 @@ export const CategoriesRouter = router({
     }),
   getById: protectedProcedure
     .input(z.object({ id: z.number() }))
-    .query(async ({ input }) => {
-      const category = await prisma.category.findUnique({
-        where: { id: input.id },
+    .query(async ({ input, ctx }) => {
+      const category = await prisma.category.findFirst({
+        where: {
+          id: input.id,
+          userId: ctx.session.user.id,
+        },
       });
 
       return category || undefined;
@@ -87,24 +94,29 @@ export const CategoriesRouter = router({
     )
     .mutation(async ({ input, ctx }) => {
       return await prisma.category.update({
-        where: { id: input.id },
+        where: {
+          id: input.id,
+          userId: ctx.session.user.id,
+        },
         data: {
           name: input.name,
           icon: input.icon,
           budget: input.budget,
           color: input.color,
           type: input.type,
-          userId: ctx.session.user.id,
         },
       });
     }),
 
   delete: protectedProcedure
     .input(z.object({ id: z.number() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       try {
         return await prisma.category.delete({
-          where: { id: input.id },
+          where: {
+            id: input.id,
+            userId: ctx.session.user.id,
+          },
         });
       } catch (error) {
         throw new TRPCError({
