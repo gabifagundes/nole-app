@@ -13,15 +13,16 @@ export const paymentMethodsRouter = router({
           pageSize: z.number().min(1).max(100).default(10),
           search: z.string().optional(),
         })
-        .optional()
+        .optional(),
     )
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       const { page = 1, pageSize = 10, search } = input || {};
       const skip = (page - 1) * pageSize;
 
       const [paymentMethods, total] = await Promise.all([
         prisma.paymentMethod.findMany({
           where: {
+            userId: ctx.session.user.id,
             name: { contains: search, mode: "insensitive" },
           },
           orderBy: { name: "asc" },
@@ -29,7 +30,10 @@ export const paymentMethodsRouter = router({
           take: pageSize,
         }),
         prisma.paymentMethod.count({
-          where: { name: { contains: search, mode: "insensitive" } },
+          where: {
+            userId: ctx.session.user.id,
+            name: { contains: search, mode: "insensitive" },
+          },
         }),
       ]);
 
@@ -48,9 +52,12 @@ export const paymentMethodsRouter = router({
 
   getById: protectedProcedure
     .input(z.object({ id: z.number() }))
-    .query(async ({ input }) => {
-      return await prisma.paymentMethod.findUnique({
-        where: { id: input.id },
+    .query(async ({ input, ctx }) => {
+      return await prisma.paymentMethod.findFirst({
+        where: {
+          id: input.id,
+          userId: ctx.session.user.id,
+        },
       });
     }),
 
@@ -69,7 +76,10 @@ export const paymentMethodsRouter = router({
     .input(z.object({ id: z.number(), name: z.string().min(1) }))
     .mutation(async ({ input, ctx }) => {
       return await prisma.paymentMethod.update({
-        where: { id: input.id },
+        where: {
+          id: input.id,
+          userId: ctx.session.user.id,
+        },
         data: {
           name: input.name,
           userId: ctx.session.user.id,
@@ -79,10 +89,13 @@ export const paymentMethodsRouter = router({
 
   delete: protectedProcedure
     .input(z.object({ id: z.number() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       try {
         return await prisma.paymentMethod.delete({
-          where: { id: input.id },
+          where: {
+            id: input.id,
+            userId: ctx.session.user.id,
+          },
         });
       } catch (error) {
         throw new TRPCError({
