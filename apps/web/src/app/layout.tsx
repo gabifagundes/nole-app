@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../index.css";
 import Providers from "@/components/providers";
+
+import SessionWatcher from "@/components/session-watcher";
 import AppLayout from "@/components/app-layout";
 
 const geistSans = Geist({
@@ -31,7 +33,9 @@ export default function RootLayout({
         style={{ margin: 0, padding: 0 }}
       >
         <Providers>
-          <AppLayout>{children}</AppLayout>
+          <SessionWatcher>
+            <AppLayout>{children}</AppLayout>
+          </SessionWatcher>
         </Providers>
       </body>
     </html>

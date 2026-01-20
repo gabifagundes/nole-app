@@ -5,7 +5,6 @@ import { inferAdditionalFields } from "better-auth/client/plugins";
 export type BetterAuth = typeof auth;
 
 export const authClient = createAuthClient({
-  //NOTE: This url should be the same one where the next is deployed
-  baseURL: `${process.env.NEXT_PUBLIC_AUTH_URL!}/api/auth/`,
+  baseURL: `${process.env.NEXT_PUBLIC_SERVER_URL!}/api/auth`,
   plugins: [inferAdditionalFields<BetterAuth>()],
 });

@@ -5,16 +5,6 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   transpilePackages: ["@nole-app/api", "@nole-app/auth", "@nole-app/db"],
   serverExternalPackages: ["@prisma/client", "prisma", "@prisma/adapter-pg"],
-  experimental: {
-    turbopackFileSystemCacheForDev: true,
-    turbopackFileSystemCacheForBuild: true,
-    optimizePackageImports: ["@chakra-ui/react"],
-  },
-};
-
-export default nextConfig;
-
-module.exports = {
   async rewrites() {
     return [
       {
@@ -27,4 +17,10 @@ module.exports = {
       },
     ];
   },
+  experimental: {
+    turbopackFileSystemCacheForDev: true,
+    optimizePackageImports: ["@chakra-ui/react"],
+  },
 };
+
+export default nextConfig;
