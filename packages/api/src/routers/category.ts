@@ -13,7 +13,7 @@ export const CategoriesRouter = router({
           pageSize: z.number().min(1).max(100).default(10),
           search: z.string().optional(),
         })
-        .optional()
+        .optional(),
     )
     .query(async ({ input, ctx }) => {
       const { page = 1, pageSize = 10, search } = input || {};
@@ -70,7 +70,7 @@ export const CategoriesRouter = router({
         budget: z.number().nullable(),
         color: z.string().nullable(),
         type: z.enum(TransactionType),
-      })
+      }),
     )
     .mutation(async ({ input, ctx }) => {
       return await prisma.category.create({
@@ -90,7 +90,7 @@ export const CategoriesRouter = router({
         budget: z.number().nullable(),
         color: z.string().nullable(),
         type: z.enum(TransactionType),
-      })
+      }),
     )
     .mutation(async ({ input, ctx }) => {
       return await prisma.category.update({

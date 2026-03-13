@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "@nole-app/db";
+import { DEFAULT_CATEGORIES } from "@nole-app/db/default-categories";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -28,6 +29,28 @@ export const auth = betterAuth({
   trustedOrigins: [process.env.NEXT_PUBLIC_APP_URL || ""],
   emailAndPassword: {
     enabled: true,
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user) => {
+          const categoriesCount = await prisma.category.count({
+            where: { userId: user.id },
+          });
+
+          if (categoriesCount > 0) {
+            return;
+          }
+
+          await prisma.category.createMany({
+            data: DEFAULT_CATEGORIES.map((category) => ({
+              ...category,
+              userId: user.id,
+            })),
+          });
+        },
+      },
+    },
   },
 });
 

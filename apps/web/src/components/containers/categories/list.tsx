@@ -11,7 +11,7 @@ import {
 } from "@/utils/trpc";
 import { Badge, Button, SkeletonText, Table, Text } from "@chakra-ui/react";
 import CategoriesForm from "./form";
-import { iconList } from "@/components/ui/icons-selector";
+import { CategoryIcon } from "@/components/ui/icons-selector";
 import TypeTransactionBadge from "@/components/ui/type-transaction-badge";
 
 const DEFAULT_PAGE_SIZE = 10;
@@ -91,7 +91,7 @@ export default function CategoriesList({
                 size="sm"
                 colorPalette={category?.color ?? "current"}
               >
-                {category.icon && iconList[category.icon]}
+                <CategoryIcon name={category.icon} />
                 {category.name}
               </Badge>
             </Table.Cell>

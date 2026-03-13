@@ -196,16 +196,15 @@ export default function CategoriesForm({
                     {(field) => {
                       return (
                         <Stack gap="4" align="flex-start" maxW="sm">
-                          <IconsSelector
-                            value={field.state.value}
-                            onClick={(value) => field.handleChange(value)}
-                          />
-                          {/* <IconsDropdown
-                              value={[field.state.value]}
-                              onChange={(value) => {
-                                field.handleChange(value[0]);
-                              }}
-                            /> */}
+                          <form.Subscribe>
+                            {(state) => (
+                              <IconsSelector
+                                value={field.state.value}
+                                onClick={(value) => field.handleChange(value)}
+                                currentColor={state.values.color}
+                              />
+                            )}
+                          </form.Subscribe>
                         </Stack>
                       );
                     }}

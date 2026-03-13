@@ -1,32 +1,66 @@
-import { type ReactNode } from "react";
 import { IconButton, Stack } from "@chakra-ui/react";
-import { HouseHeart, Shirt, Store } from "lucide-react";
+import { DynamicIcon, type IconName } from "lucide-react/dynamic";
 
-export const iconList: Record<string, ReactNode> = {
-  LuShirt: <Shirt size={14} />,
-  LuStore: <Store size={14} />,
-  LuHouse: <HouseHeart size={14} />,
-};
+export const categoryIconNames: IconName[] = [
+  "shirt",
+  "store",
+  "house-heart",
+  "shopping-cart",
+  "shopping-bag",
+  "utensils-crossed",
+  "car",
+  "bus",
+  "plane",
+  "heart-pulse",
+  "pill",
+  "briefcase",
+  "graduation-cap",
+  "home",
+  "receipt",
+  "wallet",
+  "piggy-bank",
+  "paw-print",
+  "gamepad-2",
+  "dumbbell",
+  "coffee",
+  "book-open",
+  "landmark",
+  "smartphone",
+];
+
+export function CategoryIcon({
+  name,
+  size = 14,
+}: {
+  name?: string | null;
+  size?: number;
+}) {
+  if (!name) return null;
+
+  return <DynamicIcon name={name as IconName} size={size} />;
+}
 
 const IconsSelector = ({
   value,
   onClick,
+  currentColor,
 }: {
   value: string | null;
   onClick: (value: string) => void;
+  currentColor?: string;
 }) => {
-  const keys = Object.keys(iconList);
   return (
     <>
-      <Stack direction="row">
-        {keys.map((key) => (
+      <Stack direction="row" flexWrap="wrap">
+        {categoryIconNames.map((iconName) => (
           <IconButton
-            onClick={() => onClick(key)}
+            onClick={() => onClick(iconName)}
             size="xs"
-            colorPalette={value === key ? "cyan" : "current"}
-            key={key}
+            colorPalette={currentColor ?? "cyan"}
+            key={iconName}
+            variant={iconName === value ? "solid" : "ghost"}
           >
-            {iconList[key]}
+            <DynamicIcon name={iconName} size={14} />
           </IconButton>
         ))}
       </Stack>
