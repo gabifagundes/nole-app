@@ -14,11 +14,11 @@ app.use(logger());
 app.use(
   "/*",
   cors({
-    origin: process.env.CORS_ORIGIN || "",
+    origin: process.env.NEXT_PUBLIC_APP_URL || "",
     allowMethods: ["GET", "POST", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization"],
     credentials: true,
-  })
+  }),
 );
 
 app.on(["POST", "GET"], "/api/auth/*", (c) => auth.handler(c.req.raw));
@@ -30,7 +30,7 @@ app.use(
     createContext: (_opts, context) => {
       return createContext({ context });
     },
-  })
+  }),
 );
 
 app.get("/", (c) => {
@@ -44,5 +44,5 @@ serve(
   },
   (info) => {
     console.log(`Server is running on http://localhost:${info.port}`);
-  }
+  },
 );

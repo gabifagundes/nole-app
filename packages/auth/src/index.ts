@@ -25,7 +25,7 @@ export const auth = betterAuth({
     updateAge: 60 * 60 * 2, // 1 day (every 1 day the session expiration is updated)
   },
   plugins: [],
-  trustedOrigins: [process.env.CORS_ORIGIN || ""],
+  trustedOrigins: [process.env.NEXT_PUBLIC_APP_URL || ""],
   emailAndPassword: {
     enabled: true,
   },
