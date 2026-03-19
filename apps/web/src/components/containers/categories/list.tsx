@@ -100,36 +100,44 @@ export default function CategoriesList({
             </Table.Cell>
             <Table.Cell align="center">R$ {category.budget}</Table.Cell>
             <Table.Cell textAlign="center">
-              <CategoriesForm
-                category={category}
-                onSubmit={(values) => {
-                  const updateValues: UpdateCategories = {
-                    ...values,
-                    id: category.id,
-                  };
-                  onUpdate(updateValues);
-                }}
-                isLoading={isLoading}
-                trigger={
-                  <Button size="sm" variant="ghost">
-                    <LuFilePen />
+              {category.isOwnedByCurrentUser ? (
+                <>
+                  <CategoriesForm
+                    category={category}
+                    onSubmit={(values) => {
+                      const updateValues: UpdateCategories = {
+                        ...values,
+                        id: category.id,
+                      };
+                      onUpdate(updateValues);
+                    }}
+                    isLoading={isLoading}
+                    trigger={
+                      <Button size="sm" variant="ghost">
+                        <LuFilePen />
+                      </Button>
+                    }
+                  />
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    colorScheme="red"
+                    loading={
+                      deleteMutation.variables?.id === category.id &&
+                      deleteMutation.isPending
+                    }
+                    onClick={() => {
+                      deleteMutation.mutate({ id: category.id });
+                    }}
+                  >
+                    <LuTrash2 />
                   </Button>
-                }
-              />
-              <Button
-                size="sm"
-                variant="ghost"
-                colorScheme="red"
-                loading={
-                  deleteMutation.variables?.id === category.id &&
-                  deleteMutation.isPending
-                }
-                onClick={() => {
-                  deleteMutation.mutate({ id: category.id });
-                }}
-              >
-                <LuTrash2 />
-              </Button>
+                </>
+              ) : (
+                <Text fontSize="sm" color="fg.muted">
+                  Shared
+                </Text>
+              )}
             </Table.Cell>
           </Table.Row>
         ))}

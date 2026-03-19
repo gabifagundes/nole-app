@@ -1,0 +1,14 @@
+model UserCategoryPreference {
+  id         Int      @id @default(autoincrement())
+  userId     String
+  categoryId Int
+  budget     Float?
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, categoryId])
+  @@index([userId])
+  @@index([categoryId])
+}

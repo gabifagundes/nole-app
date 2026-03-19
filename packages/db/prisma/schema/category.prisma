@@ -3,10 +3,10 @@ model Category {
   name      String
   color     String?
   icon      String?
-  userId    String
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
   expenses  Expense[]
-  budget    Float?
+  userPreferences UserCategoryPreference[]
   type      TransactionType    @default(EXPENSE)
 
   createdAt DateTime  @default(now())

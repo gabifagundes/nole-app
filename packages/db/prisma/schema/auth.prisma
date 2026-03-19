@@ -11,6 +11,7 @@ model User {
   expenses      Expense[]
   paymentMethods PaymentMethod[]
   category      Category[]
+  categoryPreferences UserCategoryPreference[]
   role          String?   @default("user")
   lang          String?   @default("en")
 

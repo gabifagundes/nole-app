@@ -22,8 +22,15 @@ export const CategoriesRouter = router({
       const [categories, total] = await Promise.all([
         prisma.category.findMany({
           where: {
-            userId: ctx.session.user.id,
+            OR: [{ userId: ctx.session.user.id }, { userId: null }],
             name: { contains: search, mode: "insensitive" },
+          },
+          include: {
+            userPreferences: {
+              where: { userId: ctx.session.user.id },
+              select: { budget: true },
+              take: 1,
+            },
           },
           orderBy: { name: "asc" },
           skip,
@@ -31,7 +38,7 @@ export const CategoriesRouter = router({
         }),
         prisma.category.count({
           where: {
-            userId: ctx.session.user.id,
+            OR: [{ userId: ctx.session.user.id }, { userId: null }],
             name: { contains: search, mode: "insensitive" },
           },
         }),
@@ -45,7 +52,18 @@ export const CategoriesRouter = router({
       };
 
       return {
-        categories,
+        categories: categories.map((category) => ({
+          id: category.id,
+          name: category.name,
+          color: category.color,
+          icon: category.icon,
+          userId: category.userId,
+          type: category.type,
+          budget: category.userPreferences[0]?.budget ?? null,
+          createdAt: category.createdAt,
+          updatedAt: category.updatedAt,
+          isOwnedByCurrentUser: category.userId === ctx.session.user.id,
+        })),
         pagination,
       };
     }),
@@ -55,11 +73,31 @@ export const CategoriesRouter = router({
       const category = await prisma.category.findFirst({
         where: {
           id: input.id,
-          userId: ctx.session.user.id,
+          OR: [{ userId: ctx.session.user.id }, { userId: null }],
+        },
+        include: {
+          userPreferences: {
+            where: { userId: ctx.session.user.id },
+            select: { budget: true },
+            take: 1,
+          },
         },
       });
 
-      return category || undefined;
+      return category
+        ? {
+            id: category.id,
+            name: category.name,
+            color: category.color,
+            icon: category.icon,
+            userId: category.userId,
+            type: category.type,
+            budget: category.userPreferences[0]?.budget ?? null,
+            createdAt: category.createdAt,
+            updatedAt: category.updatedAt,
+            isOwnedByCurrentUser: category.userId === ctx.session.user.id,
+          }
+        : undefined;
     }),
 
   create: protectedProcedure
@@ -73,12 +111,36 @@ export const CategoriesRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      return await prisma.category.create({
+      const { budget, ...categoryInput } = input;
+
+      const createdCategory = await prisma.category.create({
         data: {
-          ...input,
+          ...categoryInput,
           userId: ctx.session.user.id,
         },
       });
+
+      if (budget !== null) {
+        await prisma.userCategoryPreference.upsert({
+          where: {
+            userId_categoryId: {
+              userId: ctx.session.user.id,
+              categoryId: createdCategory.id,
+            },
+          },
+          update: { budget },
+          create: {
+            userId: ctx.session.user.id,
+            categoryId: createdCategory.id,
+            budget,
+          },
+        });
+      }
+
+      return {
+        ...createdCategory,
+        budget,
+      };
     }),
 
   update: protectedProcedure
@@ -93,29 +155,83 @@ export const CategoriesRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      return await prisma.category.update({
+      const category = await prisma.category.findFirst({
         where: {
           id: input.id,
           userId: ctx.session.user.id,
         },
+      });
+
+      if (!category) {
+        throw new TRPCError({
+          code: "FORBIDDEN",
+          message: "You can only edit categories you created",
+        });
+      }
+
+      const updatedCategory = await prisma.category.update({
+        where: {
+          id: input.id,
+        },
         data: {
           name: input.name,
           icon: input.icon,
-          budget: input.budget,
           color: input.color,
           type: input.type,
         },
       });
+
+      if (input.budget !== null) {
+        await prisma.userCategoryPreference.upsert({
+          where: {
+            userId_categoryId: {
+              userId: ctx.session.user.id,
+              categoryId: input.id,
+            },
+          },
+          update: { budget: input.budget },
+          create: {
+            userId: ctx.session.user.id,
+            categoryId: input.id,
+            budget: input.budget,
+          },
+        });
+      } else {
+        await prisma.userCategoryPreference.deleteMany({
+          where: {
+            userId: ctx.session.user.id,
+            categoryId: input.id,
+          },
+        });
+      }
+
+      return {
+        ...updatedCategory,
+        budget: input.budget,
+      };
     }),
 
   delete: protectedProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input, ctx }) => {
+      const category = await prisma.category.findFirst({
+        where: {
+          id: input.id,
+          userId: ctx.session.user.id,
+        },
+      });
+
+      if (!category) {
+        throw new TRPCError({
+          code: "FORBIDDEN",
+          message: "You can only delete categories you created",
+        });
+      }
+
       try {
         return await prisma.category.delete({
           where: {
             id: input.id,
-            userId: ctx.session.user.id,
           },
         });
       } catch (error) {
