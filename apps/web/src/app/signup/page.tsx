@@ -1,3 +1,5 @@
+"use client";
+
 import { authClient } from "@/lib/auth-client";
 import { useForm } from "@tanstack/react-form";
 import z from "zod";
@@ -12,13 +14,9 @@ import {
   Text,
   Loader,
 } from "@chakra-ui/react";
-import { toaster } from "./ui/toaster";
+import { toaster } from "@/components/ui/toaster";
 
-export default function SignInForm({
-  onSwitchToSignUp,
-}: {
-  onSwitchToSignUp: () => void;
-}) {
+export default function SignUpPage() {
   const router = useRouter();
   const { isPending } = authClient.useSession();
 
@@ -26,31 +24,34 @@ export default function SignInForm({
     defaultValues: {
       email: "",
       password: "",
+      name: "",
     },
     onSubmit: async ({ value }) => {
-      await authClient.signIn.email(
+      await authClient.signUp.email(
         {
           email: value.email,
           password: value.password,
+          name: value.name,
         },
         {
           onSuccess: () => {
-            router.push("/dashboard");
+            router.push("/");
             toaster.success({
-              title: "Sign in successful",
+              title: "Sign up successful",
             });
           },
           onError: (error) => {
             toaster.error({
-              title: "Error on signing in",
+              title: "Error on signing up",
               description: error.error.message || error.error.statusText,
             });
           },
-        }
+        },
       );
     },
     validators: {
       onSubmit: z.object({
+        name: z.string().min(2, "Name must be at least 2 characters"),
         email: z.email("Invalid email address"),
         password: z.string().min(8, "Password must be at least 8 characters"),
       }),
@@ -64,7 +65,7 @@ export default function SignInForm({
   return (
     <Card.Root maxW="md" mx="auto" mt="10" p="6">
       <Card.Header alignItems="center" justifyContent="center">
-        <Card.Title>Welcome Back</Card.Title>
+        <Card.Title>Create Account</Card.Title>
       </Card.Header>
       <Card.Body>
         <form
@@ -75,6 +76,30 @@ export default function SignInForm({
           }}
         >
           <Stack gap="6">
+            <form.Field name="name">
+              {(field) => (
+                <Stack gap="4" align="flex-start" maxW="sm">
+                  <Field.Root required>
+                    <Field.Label htmlFor={field.name}>
+                      Name <Field.RequiredIndicator />
+                    </Field.Label>
+                    <Input
+                      id={field.name}
+                      name={field.name}
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(e) => field.handleChange(e.target.value)}
+                    />
+                    {field.state.meta.errors.map((error) => (
+                      <Field.ErrorText key={error?.message}>
+                        {error?.message}
+                      </Field.ErrorText>
+                    ))}
+                  </Field.Root>
+                </Stack>
+              )}
+            </form.Field>
+
             <form.Field name="email">
               {(field) => (
                 <Stack gap="4" align="flex-start" maxW="sm">
@@ -128,13 +153,14 @@ export default function SignInForm({
             <form.Subscribe>
               {(state) => (
                 <Button
+                  variant="solid"
                   type="submit"
                   className="w-full"
                   loading={state.isSubmitting}
                   loadingText="Saving..."
                   disabled={!state.canSubmit || state.isSubmitting}
                 >
-                  {state.isSubmitting ? "Submitting..." : "Sign In"}
+                  {state.isSubmitting ? "Submitting..." : "Sign Up"}
                 </Button>
               )}
             </form.Subscribe>
@@ -144,9 +170,9 @@ export default function SignInForm({
 
       <Card.Footer alignItems="center" justifyContent="center">
         <Text>
-          Need an account?{" "}
-          <Link variant="underline" onClick={onSwitchToSignUp}>
-            Sign Up
+          Already have an account?{" "}
+          <Link href="/signin" variant="underline">
+            Sign In
           </Link>
         </Text>
       </Card.Footer>
