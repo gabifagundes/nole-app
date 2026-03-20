@@ -171,7 +171,7 @@ export default function SignUpPage() {
       <Card.Footer alignItems="center" justifyContent="center">
         <Text>
           Already have an account?{" "}
-          <Link href="/signin" variant="underline">
+          <Link href="/" variant="underline">
             Sign In
           </Link>
         </Text>
