@@ -4,6 +4,7 @@ import type { routes } from "@/utils/routes";
 import {
   Box,
   Button,
+  ButtonGroup,
   Flex,
   Splitter,
   useBreakpointValue,
@@ -44,9 +45,53 @@ export default function LoggedInArea({
     setDesktopSizes(nextSize);
   };
 
+  const mainContent = (
+    <Flex direction="column" h="full" minH="0">
+      <Box as="header" borderBottomWidth="1px" h={14}>
+        <Flex h="full" align="center" justify="flex-end" px={4} gap={3}>
+          <ModeToggle />
+          <UserMenu />
+        </Flex>
+      </Box>
+      <Box flex="1" minH="0" overflow="auto" p={{ base: 3, md: 4 }}>
+        {children}
+      </Box>
+    </Flex>
+  );
+
+  if (isMobile)
+    return (
+      <Box
+        h="100dvh"
+        minH="0"
+        overflow="hidden"
+        display="flex"
+        flexDirection="column"
+      >
+        <Box flex="1" minH="0">
+          {mainContent}
+        </Box>
+        <Box as="footer" borderTopWidth="1px" p={2} flexShrink={0}>
+          <ButtonGroup width="full">
+            {privateRoutesMenu.map(({ to, label, icon }) => {
+              return (
+                <Button display="flex" flex="1" asChild>
+                  <NextLink href={to}>
+                    <DynamicIcon name={icon} />
+                    {label}
+                  </NextLink>
+                </Button>
+              );
+            })}
+          </ButtonGroup>
+        </Box>
+      </Box>
+    );
+
   return (
     <Box h="100dvh" minH="0" overflow="hidden">
       <Splitter.Root
+        hidden={isMobile}
         orientation="horizontal"
         panels={[{ id: "menu" }, { id: "content" }]}
         size={currentSizes}
@@ -55,12 +100,7 @@ export default function LoggedInArea({
       >
         <>
           <Splitter.Panel id="menu" minW="28" maxWidth="48">
-            <Flex
-              h="full"
-              direction="column"
-              justifyContent="space-between"
-              borderRightWidth={{ base: "0", md: "1px" }}
-            >
+            <Flex h="full" direction="column" justifyContent="space-between">
               <Flex
                 h="16"
                 px="4"
@@ -79,42 +119,28 @@ export default function LoggedInArea({
                 py="3"
                 height="full"
               >
-                <>
-                  {privateRoutesMenu.map(({ to, label, icon }) => {
-                    return (
-                      <Button
-                        variant="ghost"
-                        flexWrap="wrap"
-                        h="fit-content"
-                        p={2}
-                        asChild
-                      >
-                        <NextLink href={to}>
-                          <DynamicIcon name={icon} size={14} />
-                          {label}
-                        </NextLink>
-                      </Button>
-                    );
-                  })}
-                </>
-              </Flex>
-              <Flex
-                p={3}
-                justifyContent="space-between"
-                flexWrap="wrap"
-                gap={3}
-              >
-                <UserMenu />
-                <ModeToggle />
+                {privateRoutesMenu.map(({ to, label, icon }) => {
+                  return (
+                    <Button
+                      key={to}
+                      variant="ghost"
+                      flexWrap="wrap"
+                      h="fit-content"
+                      p={2}
+                      asChild
+                    >
+                      <NextLink href={to}>
+                        <DynamicIcon name={icon} size={14} />
+                        {label}
+                      </NextLink>
+                    </Button>
+                  );
+                })}
               </Flex>
             </Flex>
           </Splitter.Panel>
           <Splitter.ResizeTrigger id="menu:content" />
-          <Splitter.Panel id="content">
-            <Box h="full" overflow="auto" p={{ base: 3, md: 4 }}>
-              {children}
-            </Box>
-          </Splitter.Panel>
+          <Splitter.Panel id="content">{mainContent}</Splitter.Panel>
         </>
       </Splitter.Root>
     </Box>

@@ -10,10 +10,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const isProtectedRoute = protectedRoutes.includes(pathname);
 
   return (
-    <Box minH="100vh" bg="bg" color="fg">
-      <Theme colorPalette="cyan">
-        {isProtectedRoute ? <LoggedInArea>{children}</LoggedInArea> : children}
-      </Theme>
-    </Box>
+    <Theme colorPalette="teal">
+      {isProtectedRoute ? <LoggedInArea>{children}</LoggedInArea> : children}
+    </Theme>
   );
 }
