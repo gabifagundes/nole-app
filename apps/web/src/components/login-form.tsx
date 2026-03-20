@@ -15,6 +15,8 @@ import {
   Loader,
 } from "@chakra-ui/react";
 import { toaster } from "@/components/ui/toaster";
+import NextLink from "next/link";
+import { PasswordInput } from "./ui/password-input";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -105,7 +107,7 @@ export default function LoginForm() {
                     <Field.Label htmlFor={field.name}>
                       Password <Field.RequiredIndicator />
                     </Field.Label>
-                    <Input
+                    <PasswordInput
                       id={field.name}
                       name={field.name}
                       type="password"
@@ -143,8 +145,8 @@ export default function LoginForm() {
       <Card.Footer alignItems="center" justifyContent="center">
         <Text>
           Need an account?{" "}
-          <Link href="/signup" variant="underline">
-            Sign Up
+          <Link asChild variant="underline">
+            <NextLink href="/signup">Sign Up</NextLink>
           </Link>
         </Text>
       </Card.Footer>

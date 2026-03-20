@@ -11,7 +11,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <Theme colorPalette="teal">
-      {isProtectedRoute ? <LoggedInArea>{children}</LoggedInArea> : children}
+      {isProtectedRoute ? (
+        <LoggedInArea>{children}</LoggedInArea>
+      ) : (
+        <Box p={4}>{children}</Box>
+      )}
     </Theme>
   );
 }
