@@ -9,12 +9,12 @@ import {
   Card,
   Field,
   Input,
-  Link,
   Stack,
   Text,
   Loader,
 } from "@chakra-ui/react";
 import { toaster } from "@/components/ui/toaster";
+import Link from "next/link";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -170,10 +170,7 @@ export default function SignUpPage() {
 
       <Card.Footer alignItems="center" justifyContent="center">
         <Text>
-          Already have an account?{" "}
-          <Link href="/" variant="underline">
-            Sign In
-          </Link>
+          Already have an account? <Link href="/">Sign In</Link>
         </Text>
       </Card.Footer>
     </Card.Root>

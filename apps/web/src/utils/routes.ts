@@ -1,7 +1,4 @@
-export const privateRoutes: { to: string; label: string }[] = [
-  { to: "/todos", label: "Todos" },
-  { to: "/expenses-config", label: "Expenses Configuration" },
-];
+export type routes = "/expenses-config" | "/todos" | "/dashboard" | "/signup";
 
-export const protectedRoutes = ["/expenses-config", "/todos"];
 export const publicRoutes = ["/", "/signup"];
+export const protectedRoutes = ["/expenses-config", "/todos", "/dashboard"];

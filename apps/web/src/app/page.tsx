@@ -7,7 +7,7 @@ export default function Home() {
   const { data: session } = authClient.useSession();
 
   if (session?.user) {
-    return redirect("/expenses-config");
+    return redirect("/dashboard");
   }
 
   return <LoginForm />;
