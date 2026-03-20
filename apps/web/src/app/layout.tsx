@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../index.css";
 import Providers from "@/components/providers";
-
-import SessionWatcher from "@/components/session-watcher";
 import AppLayout from "@/components/app-layout";
 
 const geistSans = Geist({
@@ -21,7 +19,7 @@ export const metadata: Metadata = {
   description: "nole-app",
 };
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -33,9 +31,7 @@ export default function RootLayout({
         style={{ margin: 0, padding: 0 }}
       >
         <Providers>
-          <SessionWatcher>
-            <AppLayout>{children}</AppLayout>
-          </SessionWatcher>
+          <AppLayout>{children}</AppLayout>
         </Providers>
       </body>
     </html>
