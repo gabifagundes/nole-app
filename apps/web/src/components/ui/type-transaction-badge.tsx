@@ -2,19 +2,20 @@
 
 import { Badge } from "@chakra-ui/react";
 import type { TransactionType } from "@nole-app/api/routers/category";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { IconApp } from "./icons-selector";
 
 const TypeTransactionBadge = ({ type }: { type: TransactionType }) => {
   if (type === "INCOME") {
     return (
-      <Badge colorPalette="green">
-        <ArrowUp size={14} /> income
+      <Badge variant="surface" colorPalette="bg" color="green.600">
+        <IconApp name="arrow-up" color="green.600" />
+        income
       </Badge>
     );
   }
   return (
-    <Badge colorPalette="red">
-      <ArrowDown size={14} />
+    <Badge variant="surface" colorPalette="bg" color="red.500">
+      <IconApp name="arrow-down" color="red.500" />
       expense
     </Badge>
   );

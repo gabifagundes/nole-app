@@ -1,4 +1,4 @@
-import { IconButton, Stack } from "@chakra-ui/react";
+import { Icon, IconButton, Stack, type ColorPalette } from "@chakra-ui/react";
 import { DynamicIcon, type IconName } from "lucide-react/dynamic";
 
 export const categoryIconNames: IconName[] = [
@@ -28,16 +28,22 @@ export const categoryIconNames: IconName[] = [
   "smartphone",
 ];
 
-export function CategoryIcon({
+export function IconApp({
   name,
   size = 14,
+  color,
 }: {
   name?: string | null;
   size?: number;
+  color?: string | null;
 }) {
   if (!name) return null;
 
-  return <DynamicIcon name={name as IconName} size={size} />;
+  return (
+    <Icon color={color as ColorPalette} asChild>
+      <DynamicIcon name={name as IconName} size={size} />
+    </Icon>
+  );
 }
 
 const IconsSelector = ({
