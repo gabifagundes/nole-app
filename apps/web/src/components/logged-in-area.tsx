@@ -12,8 +12,7 @@ import {
 import { DynamicIcon, type IconName } from "lucide-react/dynamic";
 import NextLink from "next/link";
 import { useState } from "react";
-import { ModeToggle } from "./mode-toggle";
-import UserMenu from "./user-menu";
+import Header from "./ui/header";
 
 export const privateRoutesMenu: {
   to: routes;
@@ -47,12 +46,7 @@ export default function LoggedInArea({
 
   const mainContent = (
     <Flex direction="column" h="full" minH="0">
-      <Box as="header" borderBottomWidth="1px" h={14}>
-        <Flex h="full" align="center" justify="flex-end" px={4} gap={3}>
-          <ModeToggle />
-          <UserMenu />
-        </Flex>
-      </Box>
+      <Header />
       <Box flex="1" minH="0" overflow="auto" p={{ base: 3, md: 4 }}>
         {children}
       </Box>

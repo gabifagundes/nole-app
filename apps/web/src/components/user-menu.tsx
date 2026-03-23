@@ -1,6 +1,6 @@
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
-import { Button, Link, Menu, Portal, Skeleton } from "@chakra-ui/react";
+import { Button, Menu, Portal, Skeleton } from "@chakra-ui/react";
 
 export default function UserMenu() {
   const router = useRouter();
@@ -10,13 +10,7 @@ export default function UserMenu() {
     return <Skeleton />;
   }
 
-  if (!session) {
-    return (
-      <Button variant="solid" asChild>
-        <Link href="/">Sign In</Link>
-      </Button>
-    );
-  }
+  if (!session) return;
 
   return (
     <Menu.Root>

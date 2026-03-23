@@ -4,6 +4,7 @@ import { Box, Theme } from "@chakra-ui/react";
 import LoggedInArea from "./logged-in-area";
 import { usePathname } from "next/navigation";
 import { protectedRoutes } from "@/utils/routes";
+import Header from "./ui/header";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,7 +15,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {isProtectedRoute ? (
         <LoggedInArea>{children}</LoggedInArea>
       ) : (
-        <Box p={4}>{children}</Box>
+        <>
+          <Header />
+          <Box p={4}>{children}</Box>
+        </>
       )}
     </Theme>
   );
