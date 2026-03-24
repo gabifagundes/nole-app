@@ -9,7 +9,10 @@
     }
   },
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
   "devDependencies": {},
   "peerDependencies": {
     "typescript": "^5"

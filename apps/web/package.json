@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev --port=3001 ",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.30.0",
@@ -35,6 +37,7 @@
     "@types/node": "^22",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "eslint-config-next": "^16.2.1",
     "typescript": "^5"
   }
 }
