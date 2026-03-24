@@ -1,38 +1,11 @@
-import { betterAuth } from "better-auth";
-import { prismaAdapter } from "better-auth/adapters/prisma";
-import prisma from "@nole-app/db";
+import { createClient } from "@supabase/supabase-js";
 
-export const auth = betterAuth({
-  database: prismaAdapter(prisma, {
-    provider: "postgresql",
-  }),
-  user: {
-    additionalFields: {
-      role: {
-        type: "string",
-        required: false,
-        defaultValue: "user",
-      },
-      lang: {
-        type: "string",
-        required: false,
-        defaultValue: "en",
-      },
-    },
-  },
-  session: {
-    expiresIn: 60 * 60 * 3, // 3 hours
-    updateAge: 60 * 60 * 2, // 1 day (every 1 day the session expiration is updated)
-  },
-  plugins: [],
-  trustedOrigins: [process.env.NEXT_PUBLIC_APP_URL || ""],
-  emailAndPassword: {
-    enabled: true,
-  },
-  databaseHooks: {},
-});
+export const supabaseAdmin = createClient(
+  process.env.SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!,
+);
 
-export type Session = typeof auth.$Infer.Session.session & {
-  user: typeof auth.$Infer.Session.user;
-};
-export type User = typeof auth.$Infer.Session.user;
+export type User = NonNullable<
+  Awaited<ReturnType<typeof supabaseAdmin.auth.getUser>>["data"]["user"]
+>;
+export type Session = { user: User };

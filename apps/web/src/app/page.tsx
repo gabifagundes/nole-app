@@ -1,10 +1,10 @@
 "use client";
 import LoginForm from "@/components/login-form";
-import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/use-session";
 import { redirect } from "next/navigation";
 
 export default function Home() {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useSession();
 
   if (session?.user) {
     return redirect("/dashboard");

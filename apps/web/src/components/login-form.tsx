@@ -1,6 +1,7 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/use-session";
 import { useForm } from "@tanstack/react-form";
 import z from "zod";
 import { useRouter } from "next/navigation";
@@ -20,7 +21,7 @@ import { PasswordInput } from "./ui/password-input";
 
 export default function LoginForm() {
   const router = useRouter();
-  const { isPending } = authClient.useSession();
+  const { isPending } = useSession();
 
   const form = useForm({
     defaultValues: {
@@ -28,26 +29,21 @@ export default function LoginForm() {
       password: "",
     },
     onSubmit: async ({ value }) => {
-      await authClient.signIn.email(
-        {
-          email: value.email,
-          password: value.password,
-        },
-        {
-          onSuccess: () => {
-            router.push("/expenses-config");
-            toaster.success({
-              title: "Sign in successful",
-            });
-          },
-          onError: (error) => {
-            toaster.error({
-              title: "Error on signing in",
-              description: error.error.message || error.error.statusText,
-            });
-          },
-        },
-      );
+      const { error } = await authClient.auth.signInWithPassword({
+        email: value.email,
+        password: value.password,
+      });
+      if (error) {
+        toaster.error({
+          title: "Error on signing in",
+          description: error.message,
+        });
+      } else {
+        router.push("/expenses-config");
+        toaster.success({
+          title: "Sign in successful",
+        });
+      }
     },
     validators: {
       onSubmit: z.object({

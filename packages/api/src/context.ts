@@ -1,16 +1,22 @@
 import type { Context as HonoContext } from "hono";
-import { auth } from "@nole-app/auth";
+import { supabaseAdmin } from "@nole-app/auth";
 
 export type CreateContextOptions = {
 	context: HonoContext;
 };
 
 export async function createContext({ context }: CreateContextOptions) {
-	const session = await auth.api.getSession({
-		headers: context.req.raw.headers,
-	});
+	const authHeader = context.req.header("Authorization");
+	const token = authHeader?.replace("Bearer ", "");
+
+	let user = null;
+	if (token) {
+		const { data } = await supabaseAdmin.auth.getUser(token);
+		user = data.user;
+	}
+
 	return {
-		session,
+		session: user ? { user } : null,
 	};
 }
 

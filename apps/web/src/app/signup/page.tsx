@@ -1,6 +1,7 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/use-session";
 import { useForm } from "@tanstack/react-form";
 import z from "zod";
 import { useRouter } from "next/navigation";
@@ -19,7 +20,7 @@ import NextLink from "next/link";
 
 export default function SignUpPage() {
   const router = useRouter();
-  const { isPending } = authClient.useSession();
+  const { isPending } = useSession();
 
   const form = useForm({
     defaultValues: {
@@ -28,27 +29,22 @@ export default function SignUpPage() {
       name: "",
     },
     onSubmit: async ({ value }) => {
-      await authClient.signUp.email(
-        {
-          email: value.email,
-          password: value.password,
-          name: value.name,
-        },
-        {
-          onSuccess: () => {
-            router.push("/");
-            toaster.success({
-              title: "Sign up successful",
-            });
-          },
-          onError: (error) => {
-            toaster.error({
-              title: "Error on signing up",
-              description: error.error.message || error.error.statusText,
-            });
-          },
-        },
-      );
+      const { error } = await authClient.auth.signUp({
+        email: value.email,
+        password: value.password,
+        options: { data: { name: value.name } },
+      });
+      if (error) {
+        toaster.error({
+          title: "Error on signing up",
+          description: error.message,
+        });
+      } else {
+        router.push("/");
+        toaster.success({
+          title: "Sign up successful",
+        });
+      }
     },
     validators: {
       onSubmit: z.object({

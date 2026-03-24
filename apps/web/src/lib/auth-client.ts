@@ -1,10 +1,6 @@
-import type { auth } from "@nole-app/auth";
-import { createAuthClient } from "better-auth/react";
-import { inferAdditionalFields } from "better-auth/client/plugins";
+import { createBrowserClient } from "@supabase/ssr";
 
-export type BetterAuth = typeof auth;
-
-export const authClient = createAuthClient({
-  baseURL: `${process.env.NEXT_PUBLIC_APP_URL!}/api/auth`,
-  plugins: [inferAdditionalFields<BetterAuth>()],
-});
+export const authClient = createBrowserClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+);

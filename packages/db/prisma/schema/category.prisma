@@ -3,8 +3,7 @@ model Category {
   name      String
   color     String?
   icon      String?
-  userId    String?
-  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String?   @db.Uuid
   expenses  Expense[]
   userPreferences UserCategoryPreference[]
   type      TransactionType    @default(EXPENSE)

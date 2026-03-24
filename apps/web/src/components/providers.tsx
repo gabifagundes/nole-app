@@ -7,6 +7,7 @@ import { ThemeProvider } from "./theme-provider";
 import { Toaster } from "./ui/toaster";
 import { useState } from "react";
 import { httpBatchLink } from "@trpc/client";
+import { authClient } from "@/lib/auth-client";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
@@ -16,11 +17,11 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       links: [
         httpBatchLink({
           url: `/api/trpc`,
-          fetch(url, options) {
-            return fetch(url, {
-              ...options,
-              credentials: "include",
-            });
+          async headers() {
+            const { data } = await authClient.auth.getSession();
+            return data.session
+              ? { Authorization: `Bearer ${data.session.access_token}` }
+              : {};
           },
         }),
       ],

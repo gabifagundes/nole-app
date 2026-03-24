@@ -12,10 +12,6 @@ const nextConfig: NextConfig = {
         source: "/api/trpc/:path*",
         destination: `${process.env.NEXT_PUBLIC_SERVER_URL}/api/trpc/:path*`,
       },
-      {
-        source: "/api/auth/:path*",
-        destination: `${process.env.NEXT_PUBLIC_SERVER_URL}/api/auth/:path*`,
-      },
     ];
   },
   experimental: {

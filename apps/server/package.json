@@ -13,7 +13,6 @@
     "hono": "catalog:",
     "@trpc/server": "catalog:",
     "@hono/trpc-server": "^0.4.0",
-    "better-auth": "catalog:",
     "dotenv": "catalog:",
     "zod": "^4.1.11",
     "@nole-app/api": "workspace:*",

@@ -15,9 +15,6 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "better-auth": "catalog:",
-    "dotenv": "catalog:",
-    "zod": "^4.1.11",
-    "@nole-app/db": "workspace:*"
+    "@supabase/supabase-js": "catalog:"
   }
 }

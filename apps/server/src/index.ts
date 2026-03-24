@@ -2,7 +2,6 @@ import "dotenv/config";
 import { trpcServer } from "@hono/trpc-server";
 import { createContext } from "@nole-app/api/context";
 import { appRouter } from "@nole-app/api/routers/index";
-import { auth } from "@nole-app/auth";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
@@ -20,8 +19,6 @@ app.use(
     credentials: true,
   }),
 );
-
-app.on(["POST", "GET"], "/api/auth/*", (c) => auth.handler(c.req.raw));
 
 app.use(
   "/api/trpc/*",

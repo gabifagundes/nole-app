@@ -1,10 +1,11 @@
 import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/use-session";
 import { useRouter } from "next/navigation";
 import { Button, Menu, Portal, Skeleton } from "@chakra-ui/react";
 
 export default function UserMenu() {
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending } = useSession();
 
   if (isPending) {
     return <Skeleton />;
@@ -16,7 +17,7 @@ export default function UserMenu() {
     <Menu.Root>
       <Menu.Trigger asChild>
         <Button variant="outline" size="sm" loading={isPending}>
-          {session.user.name}
+          {session.user.user_metadata?.name ?? session.user.email}
         </Button>
       </Menu.Trigger>
       <Portal>
@@ -29,13 +30,7 @@ export default function UserMenu() {
                 color="fg.error"
                 _hover={{ bg: "bg.error", color: "fg.error" }}
                 onClick={() => {
-                  authClient.signOut({
-                    fetchOptions: {
-                      onSuccess: () => {
-                        router.push("/");
-                      },
-                    },
-                  });
+                  authClient.auth.signOut().then(() => router.push("/"));
                 }}
               >
                 Sign Out
