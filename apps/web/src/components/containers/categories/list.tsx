@@ -19,7 +19,6 @@ export function CategoriesListLoading() {
         <Table.Row>
           <Table.ColumnHeader>Name</Table.ColumnHeader>
           <Table.ColumnHeader>Type</Table.ColumnHeader>
-          <Table.ColumnHeader>Budget</Table.ColumnHeader>
           <Table.ColumnHeader textAlign="center">Actions</Table.ColumnHeader>
         </Table.Row>
       </Table.Header>
@@ -27,9 +26,6 @@ export function CategoriesListLoading() {
         {rows.map((_, index) => (
           <Table.Row height={54} key={index}>
             <Table.Cell>
-              <SkeletonText noOfLines={1} />
-            </Table.Cell>
-            <Table.Cell align="center">
               <SkeletonText noOfLines={1} />
             </Table.Cell>
             <Table.Cell align="center">
@@ -69,7 +65,6 @@ export default function CategoriesList({
         <Table.Row>
           <Table.ColumnHeader>Name</Table.ColumnHeader>
           <Table.ColumnHeader>Type</Table.ColumnHeader>
-          <Table.ColumnHeader>Budget</Table.ColumnHeader>
           <Table.ColumnHeader textAlign="center">Actions</Table.ColumnHeader>
         </Table.Row>
       </Table.Header>
@@ -86,37 +81,29 @@ export default function CategoriesList({
             <Table.Cell align="center">
               <TypeTransactionBadge type={category.type} />
             </Table.Cell>
-            <Table.Cell align="center">R$ {category.budget}</Table.Cell>
+            {/* <Table.Cell align="center">R$ {category.budget}</Table.Cell> */}
             <Table.Cell textAlign="center">
-              {!category.isOwnedByCurrentUser ? (
-                <>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => open("category", String(category.id))}
-                  >
-                    <LuFilePen />
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    colorScheme="red"
-                    loading={
-                      deleteMutation.variables?.id === category.id &&
-                      deleteMutation.isPending
-                    }
-                    onClick={() => {
-                      deleteMutation.mutate({ id: category.id });
-                    }}
-                  >
-                    <LuTrash2 />
-                  </Button>
-                </>
-              ) : (
-                <Text fontSize="sm" color="fg.muted">
-                  Shared
-                </Text>
-              )}
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => open("category", String(category.id))}
+              >
+                <LuFilePen />
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                colorScheme="red"
+                loading={
+                  deleteMutation.variables?.id === category.id &&
+                  deleteMutation.isPending
+                }
+                onClick={() => {
+                  deleteMutation.mutate({ id: category.id });
+                }}
+              >
+                <LuTrash2 />
+              </Button>
             </Table.Cell>
           </Table.Row>
         ))}

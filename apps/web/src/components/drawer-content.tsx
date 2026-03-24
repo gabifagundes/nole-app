@@ -3,11 +3,12 @@
 import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CloseButton, Drawer, Portal } from "@chakra-ui/react";
+import { CategoriesForm } from "./containers";
 
-function parseDrawerParam(value: string): { name: string; id?: string } {
+function parseDrawerParam(value: string): { name: string; id?: number } {
   const drawerName = value.lastIndexOf("-");
   if (drawerName === -1) return { name: value };
-  const id = value.slice(drawerName + 1);
+  const id = Number(value.slice(drawerName + 1));
   const name = value.slice(0, drawerName);
 
   return { name, id };
@@ -47,7 +48,7 @@ export default function DrawerContent() {
 
   if (name === "category") {
     title = "Category";
-    content = <div>category form {id}</div>;
+    content = <CategoriesForm id={id} onSuccess={close} />;
   }
 
   return (

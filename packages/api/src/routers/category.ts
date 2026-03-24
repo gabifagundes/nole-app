@@ -1,8 +1,8 @@
 import { TRPCError } from "@trpc/server";
 import z from "zod";
-import prisma, { TransactionType } from "@nole-app/db";
 import { protectedProcedure, router } from "../index";
 import type { Pagination } from ".";
+import prisma, { TransactionType } from "@nole-app/db";
 
 export const CategoriesRouter = router({
   getAll: protectedProcedure
@@ -25,13 +25,6 @@ export const CategoriesRouter = router({
             OR: [{ userId: ctx.session.user.id }, { userId: null }],
             name: { contains: search, mode: "insensitive" },
           },
-          include: {
-            userPreferences: {
-              where: { userId: ctx.session.user.id },
-              select: { budget: true },
-              take: 1,
-            },
-          },
           orderBy: { name: "asc" },
           skip,
           take: pageSize,
@@ -52,18 +45,7 @@ export const CategoriesRouter = router({
       };
 
       return {
-        categories: categories.map((category) => ({
-          id: category.id,
-          name: category.name,
-          color: category.color,
-          icon: category.icon,
-          userId: category.userId,
-          type: category.type,
-          budget: category.userPreferences[0]?.budget ?? null,
-          createdAt: category.createdAt,
-          updatedAt: category.updatedAt,
-          isOwnedByCurrentUser: category.userId === ctx.session.user.id,
-        })),
+        categories,
         pagination,
       };
     }),
@@ -75,72 +57,31 @@ export const CategoriesRouter = router({
           id: input.id,
           OR: [{ userId: ctx.session.user.id }, { userId: null }],
         },
-        include: {
-          userPreferences: {
-            where: { userId: ctx.session.user.id },
-            select: { budget: true },
-            take: 1,
-          },
-        },
       });
 
-      return category
-        ? {
-            id: category.id,
-            name: category.name,
-            color: category.color,
-            icon: category.icon,
-            userId: category.userId,
-            type: category.type,
-            budget: category.userPreferences[0]?.budget ?? null,
-            createdAt: category.createdAt,
-            updatedAt: category.updatedAt,
-            isOwnedByCurrentUser: category.userId === ctx.session.user.id,
-          }
-        : undefined;
+      return category;
     }),
 
   create: protectedProcedure
     .input(
       z.object({
         name: z.string().min(1),
-        icon: z.string().nullable(),
-        budget: z.number().nullable(),
         color: z.string().nullable(),
+        icon: z.string().nullable(),
+
         type: z.enum(TransactionType),
       }),
     )
-    .mutation(async ({ input, ctx }) => {
-      const { budget, ...categoryInput } = input;
-
+    .mutation(async ({ input: { type, ...input }, ctx }) => {
+      console.log("ctx", ctx.session.user.id);
       const createdCategory = await prisma.category.create({
         data: {
-          ...categoryInput,
+          ...input,
           userId: ctx.session.user.id,
         },
       });
 
-      if (budget !== null) {
-        await prisma.userCategoryPreference.upsert({
-          where: {
-            userId_categoryId: {
-              userId: ctx.session.user.id,
-              categoryId: createdCategory.id,
-            },
-          },
-          update: { budget },
-          create: {
-            userId: ctx.session.user.id,
-            categoryId: createdCategory.id,
-            budget,
-          },
-        });
-      }
-
-      return {
-        ...createdCategory,
-        budget,
-      };
+      return createdCategory;
     }),
 
   update: protectedProcedure
@@ -149,7 +90,6 @@ export const CategoriesRouter = router({
         id: z.number(),
         name: z.string().min(1),
         icon: z.string().nullable(),
-        budget: z.number().nullable(),
         color: z.string().nullable(),
         type: z.enum(TransactionType),
       }),
@@ -173,42 +113,10 @@ export const CategoriesRouter = router({
         where: {
           id: input.id,
         },
-        data: {
-          name: input.name,
-          icon: input.icon,
-          color: input.color,
-          type: input.type,
-        },
+        data: input,
       });
 
-      if (input.budget !== null) {
-        await prisma.userCategoryPreference.upsert({
-          where: {
-            userId_categoryId: {
-              userId: ctx.session.user.id,
-              categoryId: input.id,
-            },
-          },
-          update: { budget: input.budget },
-          create: {
-            userId: ctx.session.user.id,
-            categoryId: input.id,
-            budget: input.budget,
-          },
-        });
-      } else {
-        await prisma.userCategoryPreference.deleteMany({
-          where: {
-            userId: ctx.session.user.id,
-            categoryId: input.id,
-          },
-        });
-      }
-
-      return {
-        ...updatedCategory,
-        budget: input.budget,
-      };
+      return updatedCategory;
     }),
 
   delete: protectedProcedure
