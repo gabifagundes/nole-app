@@ -39,7 +39,7 @@ export default function LoginForm() {
           description: error.message,
         });
       } else {
-        router.push("/expenses-config");
+        router.push("/");
         toaster.success({
           title: "Sign in successful",
         });

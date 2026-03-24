@@ -19,7 +19,7 @@ export const privateRoutesMenu: {
   label: string;
   icon: IconName;
 }[] = [
-  { to: "/dashboard", label: "Dashboard", icon: "chart-area" },
+  { to: "/", label: "Dashboard", icon: "chart-area" },
   { to: "/expenses-config", label: "Configuration", icon: "landmark" },
 ];
 

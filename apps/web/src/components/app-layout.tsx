@@ -3,16 +3,19 @@
 import { Box, Theme } from "@chakra-ui/react";
 import LoggedInArea from "./logged-in-area";
 import { usePathname } from "next/navigation";
-import { protectedRoutes } from "@/utils/routes";
 import Header from "./ui/header";
+import { useSession } from "@/lib/use-session";
+import { protectedRoutes, publicRoutes } from "@/utils/routes";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const { data: session } = useSession();
   const pathname = usePathname();
-  const isProtectedRoute = protectedRoutes.includes(pathname);
+  const unknownRoute =
+    !publicRoutes.includes(pathname) && !protectedRoutes.includes(pathname);
 
   return (
     <Theme colorPalette="teal">
-      {isProtectedRoute ? (
+      {session?.access_token && !unknownRoute ? (
         <LoggedInArea>{children}</LoggedInArea>
       ) : (
         <>
