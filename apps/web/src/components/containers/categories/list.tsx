@@ -3,16 +3,11 @@
 import { LuFilePen, LuTrash2 } from "react-icons/lu";
 
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  trpc,
-  type Categories,
-  type Category,
-  type UpdateCategories,
-} from "@/utils/trpc";
+import { trpc, type Categories, type Category } from "@/utils/trpc";
 import { Badge, Button, SkeletonText, Table, Text } from "@chakra-ui/react";
-import CategoriesForm from "./form";
 import { IconApp } from "@/components/ui/icons-selector";
 import TypeTransactionBadge from "@/components/ui/type-transaction-badge";
+import { useDrawer } from "@/components/drawer-content";
 
 const DEFAULT_PAGE_SIZE = 10;
 
@@ -52,13 +47,10 @@ export function CategoriesListLoading() {
 
 export default function CategoriesList({
   data,
-  onUpdate,
-  isLoading,
 }: {
   data: Categories | undefined;
-  onUpdate: (category: UpdateCategories) => void;
-  isLoading: boolean;
 }) {
+  const { open } = useDrawer();
   const queryClient = useQueryClient();
 
   const deleteMutation = trpc.categories.delete.useMutation({
@@ -96,24 +88,15 @@ export default function CategoriesList({
             </Table.Cell>
             <Table.Cell align="center">R$ {category.budget}</Table.Cell>
             <Table.Cell textAlign="center">
-              {category.isOwnedByCurrentUser ? (
+              {!category.isOwnedByCurrentUser ? (
                 <>
-                  <CategoriesForm
-                    category={category}
-                    onSubmit={(values) => {
-                      const updateValues: UpdateCategories = {
-                        ...values,
-                        id: category.id,
-                      };
-                      onUpdate(updateValues);
-                    }}
-                    isLoading={isLoading}
-                    trigger={
-                      <Button size="sm" variant="ghost">
-                        <LuFilePen />
-                      </Button>
-                    }
-                  />
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => open("category", String(category.id))}
+                  >
+                    <LuFilePen />
+                  </Button>
                   <Button
                     size="sm"
                     variant="ghost"

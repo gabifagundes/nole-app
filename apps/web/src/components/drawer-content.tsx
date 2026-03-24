@@ -1,21 +1,60 @@
+"use client";
+
+import type { Route } from "next";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CloseButton, Drawer, Portal } from "@chakra-ui/react";
 
-export default function DrawerContent({
-  isOpen,
-  onClose,
-  title,
-  children,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  title: string;
-  children: React.ReactNode;
-}) {
+function parseDrawerParam(value: string): { name: string; id?: string } {
+  const drawerName = value.lastIndexOf("-");
+  if (drawerName === -1) return { name: value };
+  const id = value.slice(drawerName + 1);
+  const name = value.slice(0, drawerName);
+
+  return { name, id };
+}
+
+export function useDrawer() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const open = (name: string, id?: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("drawer", id ? `${name}-${id}` : name);
+    router.push(`${pathname}?${params.toString()}` as Route);
+  };
+
+  const close = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("drawer");
+    router.replace(`${pathname}?${params.toString()}` as Route);
+  };
+
+  return { open, close };
+}
+
+export default function DrawerContent() {
+  const searchParams = useSearchParams();
+  const { close } = useDrawer();
+
+  const drawerParam = searchParams.get("drawer");
+  const { name, id } = drawerParam
+    ? parseDrawerParam(drawerParam)
+    : { name: "" };
+
+  let title;
+  let content;
+
+  if (name === "category") {
+    title = "Category";
+    content = <div>category form {id}</div>;
+  }
+
   return (
     <Drawer.Root
-      open={isOpen}
-      onOpenChange={() => {
-        onClose();
+      open={!!drawerParam}
+      onOpenChange={({ open }) => {
+        if (!open) close();
       }}
       closeOnEscape
     >
@@ -27,7 +66,7 @@ export default function DrawerContent({
               <CloseButton size="sm" />
             </Drawer.CloseTrigger>
             <Drawer.Header>{title}</Drawer.Header>
-            <Drawer.Body>{children}</Drawer.Body>
+            <Drawer.Body>{content}</Drawer.Body>
           </Drawer.Content>
         </Drawer.Positioner>
       </Portal>

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Header from "./ui/header";
 import { useSession } from "@/lib/use-session";
 import { protectedRoutes, publicRoutes } from "@/utils/routes";
+import DrawerContent from "./drawer-content";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession();
@@ -16,7 +17,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <Theme colorPalette="teal">
       {session?.access_token && !unknownRoute ? (
-        <LoggedInArea>{children}</LoggedInArea>
+        <>
+          <LoggedInArea>{children}</LoggedInArea>
+          <DrawerContent />
+        </>
       ) : (
         <>
           <Header />
