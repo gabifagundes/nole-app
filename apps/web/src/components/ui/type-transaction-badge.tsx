@@ -1,23 +1,20 @@
 "use client";
 
-import { Badge } from "@chakra-ui/react";
+import { Tag } from "@chakra-ui/react";
 import type { TransactionType } from "@nole-app/api/routers/category";
-import { IconApp } from "./icons-selector";
+import { DynamicIcon } from "lucide-react/dynamic";
 
 const TypeTransactionBadge = ({ type }: { type: TransactionType }) => {
-  if (type === "INCOME") {
-    return (
-      <Badge variant="surface" colorPalette="bg" color="green.600">
-        <IconApp name="arrow-up" color="green.600" />
-        income
-      </Badge>
-    );
-  }
+
   return (
-    <Badge variant="surface" colorPalette="bg" color="red.500">
-      <IconApp name="arrow-down" color="red.500" />
-      expense
-    </Badge>
+    <Tag.Root variant="surface" colorPalette="bg" color={type=== 'EXPENSE' ? "red.600" : "green.600"} width="fit-content">
+      <Tag.StartElement color={type=== 'EXPENSE' ? "red.600" : "green.600"}>
+        <DynamicIcon name={type=== 'EXPENSE' ? "arrow-down" : "arrow-up"} size={14} />
+      </Tag.StartElement>
+      <Tag.Label>{type=== 'EXPENSE' ? 'expense' : 'income'}</Tag.Label>
+   </Tag.Root>
+
+
   );
 };
 
