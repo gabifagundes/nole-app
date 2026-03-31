@@ -1,11 +1,11 @@
 "use client";
 
+import type { Category } from "@/utils/trpc";
 import { Tag } from "@chakra-ui/react";
-import { type CategoryItem } from "./category-select";
 import { DynamicIcon, type IconName } from "lucide-react/dynamic";
 
 interface CategoryBadgeProps {
-  category: CategoryItem;
+  category: Category;
   onDelete?: (id: number) => void;
 }
 
