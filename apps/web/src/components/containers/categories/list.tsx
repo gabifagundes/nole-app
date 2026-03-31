@@ -4,10 +4,10 @@ import { LuFilePen, LuTrash2 } from "react-icons/lu";
 
 import { useQueryClient } from "@tanstack/react-query";
 import { trpc, type Categories, type Category } from "@/utils/trpc";
-import { Badge, Button, SkeletonText, Table, Text } from "@chakra-ui/react";
-import { IconApp } from "@/components/ui/icons-selector";
+import { Button, SkeletonText, Table, Text } from "@chakra-ui/react";
 import TypeTransactionBadge from "@/components/ui/type-transaction-badge";
 import { useDrawer } from "@/components/drawer-content";
+import CategoryBadge from "@/components/ui/category-badge";
 
 const DEFAULT_PAGE_SIZE = 10;
 
@@ -73,10 +73,7 @@ export default function CategoriesList({
         {data.categories.map((category: Category) => (
           <Table.Row key={category.id}>
             <Table.Cell align="center">
-              <Badge variant="surface" colorPalette="bg" color="fg">
-                <IconApp name={category.icon} color={`${category.color}.400`} />
-                {category.name}
-              </Badge>
+              <CategoryBadge category={category} />
             </Table.Cell>
             <Table.Cell align="center">
               <TypeTransactionBadge type={category.type} />
