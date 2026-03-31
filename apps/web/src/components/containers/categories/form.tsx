@@ -1,5 +1,5 @@
 "use client";
-import { ColorsDropdown } from "@/components/ui/colors-dropdown";
+import { ColorsSelector } from "@/components/ui/colors-selector";
 import IconsSelector from "@/components/ui/icons-selector";
 import { TransactionType, trpc } from "@/utils/trpc";
 import { Stack, Field, Input, Button } from "@chakra-ui/react";
@@ -128,10 +128,10 @@ export default function CategoriesForm({
               <Stack gap="4" align="flex-start" maxW="sm">
                 <Field.Root required invalid={!!errors.length}>
                   <Field.Label htmlFor={field.name}>Color</Field.Label>
-                  <ColorsDropdown
-                    value={[field.state.value]}
+                  <ColorsSelector
+                    value={field.state.value}
                     onChange={(value) => {
-                      field.handleChange(String(value[0]));
+                      field.handleChange(value);
                     }}
                   />
                 </Field.Root>
