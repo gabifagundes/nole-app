@@ -8,4 +8,5 @@ model PaymentMethod {
   updatedAt DateTime  @updatedAt
 
   @@index([userId])
+  @@schema("public")
 }

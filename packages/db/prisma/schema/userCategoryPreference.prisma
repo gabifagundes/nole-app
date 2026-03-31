@@ -10,4 +10,5 @@ model UserCategoryPreference {
   @@unique([userId, categoryId])
   @@index([userId])
   @@index([categoryId])
+  @@schema("public")
 }

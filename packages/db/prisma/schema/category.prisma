@@ -12,9 +12,12 @@ model Category {
   updatedAt DateTime  @updatedAt
 
   @@index([userId])
+  @@schema("public")
 }
 
 enum TransactionType {
   INCOME
   EXPENSE
+
+  @@schema("public")
 }
